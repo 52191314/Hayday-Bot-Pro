@@ -97,8 +97,115 @@ static bool RunCmdHiddenLogic(const std::string& command) {
     return true;
 }
 
+int g_ScreenshotMode = SCREENSHOT_MODE_WINAPI;
+
+// PrintWindow flag (Windows 8.1+)
+#ifndef PW_RENDERFULLCONTENT
+#define PW_RENDERFULLCONTENT 0x00000002
+#endif
+
+// --- WINDOWS API (GDI) FAST SCREENSHOT CAPTURE ---
+static cv::Mat CaptureWindowGDI(const char* windowTitle, int targetW, int targetH) {
+    if (!windowTitle || windowTitle[0] == '\0' || targetW <= 0 || targetH <= 0)
+        return cv::Mat();
+
+    HWND hwnd = FindWindowA(NULL, windowTitle);
+    if (!hwnd || !IsWindow(hwnd)) return cv::Mat();
+
+    RECT wr;
+    if (!GetWindowRect(hwnd, &wr)) return cv::Mat();
+    int fullW = wr.right - wr.left;
+    int fullH = wr.bottom - wr.top;
+    if (fullW <= 0 || fullH <= 0) return cv::Mat();
+
+    HDC hdcScreen = GetDC(NULL);
+    HDC hdcMem = CreateCompatibleDC(hdcScreen);
+    HBITMAP hbm = CreateCompatibleBitmap(hdcScreen, fullW, fullH);
+    HGDIOBJ oldObj = SelectObject(hdcMem, hbm);
+
+    BOOL ok = PrintWindow(hwnd, hdcMem, PW_RENDERFULLCONTENT);
+    if (!ok) ok = PrintWindow(hwnd, hdcMem, 0);
+
+    SelectObject(hdcMem, oldObj);
+
+    cv::Mat full;
+    if (ok) {
+        BITMAPINFOHEADER bi = {};
+        bi.biSize = sizeof(BITMAPINFOHEADER);
+        bi.biWidth = fullW;
+        bi.biHeight = -fullH;   // top-down
+        bi.biPlanes = 1;
+        bi.biBitCount = 32;
+        bi.biCompression = BI_RGB;
+
+        cv::Mat bgra(fullH, fullW, CV_8UC4);
+        if (GetDIBits(hdcScreen, hbm, 0, fullH, bgra.data, (BITMAPINFO*)&bi, DIB_RGB_COLORS)) {
+            cv::cvtColor(bgra, full, cv::COLOR_BGRA2BGR);
+        }
+    }
+
+    DeleteObject(hbm);
+    DeleteDC(hdcMem);
+    ReleaseDC(NULL, hdcScreen);
+
+    if (full.empty()) return cv::Mat();
+
+    // Client area crop (strip title bar & borders)
+    RECT cr;
+    POINT tl = { 0, 0 };
+    if (GetClientRect(hwnd, &cr) && ClientToScreen(hwnd, &tl)) {
+        int offX = tl.x - wr.left;
+        int offY = tl.y - wr.top;
+        int cw = cr.right - cr.left;
+        int ch = cr.bottom - cr.top;
+        if (cw > 0 && ch > 0 && offX >= 0 && offY >= 0 &&
+            offX + cw <= full.cols && offY + ch <= full.rows) {
+            full = full(cv::Rect(offX, offY, cw, ch)).clone();
+        }
+    }
+
+    // Render area crop (strip emulator sidebar toolbar)
+    double targetAR = (double)targetW / (double)targetH;
+    int cw = full.cols, ch = full.rows;
+    int renderW, renderH;
+    int fitW = (int)(ch * targetAR + 0.5);
+    if (fitW <= cw) {
+        renderW = fitW;
+        renderH = ch;
+    }
+    else {
+        renderW = cw;
+        renderH = (int)(cw / targetAR + 0.5);
+    }
+    if (renderW > 0 && renderH > 0 && renderW <= full.cols && renderH <= full.rows) {
+        full = full(cv::Rect(0, 0, renderW, renderH));
+    }
+
+    // Reject black frames (fall back to ADB)
+    cv::Scalar m = cv::mean(full);
+    if (m[0] + m[1] + m[2] < 3.0) return cv::Mat();
+
+    cv::Mat out;
+    cv::resize(full, out, cv::Size(targetW, targetH), 0, 0, cv::INTER_AREA);
+    return out;
+}
+
+static constexpr int kMaxInstanceCount = 6;
+static int g_RefCapW[kMaxInstanceCount] = { 0 };
+static int g_RefCapH[kMaxInstanceCount] = { 0 };
+
 // SCREEN CAPTURING
 cv::Mat CaptureInstanceScreen(int instanceId, const std::string& adbPath, const std::string& serial) {
+    if (g_ScreenshotMode == SCREENSHOT_MODE_WINAPI &&
+        instanceId >= 0 && instanceId < kMaxInstanceCount) {
+        int tw = g_RefCapW[instanceId];
+        int th = g_RefCapH[instanceId];
+        if (tw > 0 && th > 0) {
+            cv::Mat win = CaptureWindowGDI(g_Bots[instanceId].vmName, tw, th);
+            if (!win.empty()) return win;
+        }
+    }
+
     std::string tempFile = "C:\\Users\\Public\\adb_screen_" + std::to_string(instanceId) + ".png";
     int maxRetries = 2;
     cv::Mat img;
@@ -110,7 +217,13 @@ cv::Mat CaptureInstanceScreen(int instanceId, const std::string& adbPath, const 
         if (RunCmdHiddenLogic(cmd)) {
             if (WaitForValidFile(tempFile)) {
                 img = cv::imread(tempFile);
-                if (!img.empty()) return img;
+                if (!img.empty()) {
+                    if (instanceId >= 0 && instanceId < kMaxInstanceCount) {
+                        g_RefCapW[instanceId] = img.cols;
+                        g_RefCapH[instanceId] = img.rows;
+                    }
+                    return img;
+                }
             }
         }
         // RETRY IF FAILED

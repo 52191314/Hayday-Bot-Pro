@@ -104,12 +104,39 @@ int g_ScreenshotMode = SCREENSHOT_MODE_WINAPI;
 #define PW_RENDERFULLCONTENT 0x00000002
 #endif
 
+struct WindowSearchCtx {
+    const char* sub;
+    HWND found;
+};
+
+static BOOL CALLBACK EnumWindowsPartialProc(HWND hwnd, LPARAM lParam) {
+    if (!IsWindowVisible(hwnd)) return TRUE;
+    char title[256] = {};
+    GetWindowTextA(hwnd, title, sizeof(title));
+    WindowSearchCtx* ctx = (WindowSearchCtx*)lParam;
+    if (title[0] != '\0' && ctx->sub && strstr(title, ctx->sub) != nullptr) {
+        ctx->found = hwnd;
+        return FALSE;
+    }
+    return TRUE;
+}
+
+static HWND FindWindowPartial(const char* windowTitle) {
+    if (!windowTitle || windowTitle[0] == '\0') return NULL;
+    HWND hwnd = FindWindowA(NULL, windowTitle);
+    if (hwnd && IsWindow(hwnd)) return hwnd;
+
+    WindowSearchCtx ctx{ windowTitle, NULL };
+    EnumWindows(EnumWindowsPartialProc, (LPARAM)&ctx);
+    return ctx.found;
+}
+
 // --- WINDOWS API (GDI) FAST SCREENSHOT CAPTURE ---
 static cv::Mat CaptureWindowGDI(const char* windowTitle, int targetW, int targetH) {
     if (!windowTitle || windowTitle[0] == '\0' || targetW <= 0 || targetH <= 0)
         return cv::Mat();
 
-    HWND hwnd = FindWindowA(NULL, windowTitle);
+    HWND hwnd = FindWindowPartial(windowTitle);
     if (!hwnd || !IsWindow(hwnd)) return cv::Mat();
 
     RECT wr;

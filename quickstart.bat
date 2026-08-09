@@ -1,4 +1,5 @@
 @echo off
+setlocal EnableDelayedExpansion
 TITLE "Hayday-Bot-Pro Quickstart Launcher"
 
 echo ========================================================
@@ -8,8 +9,8 @@ echo.
 
 :: Check for ADB
 where adb >nul 2>&1
-if %ERRORLEVEL% NEQ 0 (
-    echo [!] WARNING: adb command not found in system PATH.
+if !ERRORLEVEL! NEQ 0 (
+    echo [-] WARNING: adb command not found in system PATH.
     echo     Please make sure Android SDK Platform-Tools or your emulator's ADB is installed.
 ) else (
     echo [OK] ADB found in PATH.
@@ -33,22 +34,18 @@ if exist "x64\Release\premium.exe" (
     exit /b 0
 )
 
-echo [!] Pre-compiled binary not found at HD\x64\Release\premium.exe
+echo [-] Pre-compiled binary not found at HD\x64\Release\premium.exe
 echo     Attempting to locate Visual Studio Build Tools / MSBuild...
 
-:: Search for vswhere
-set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
-if exist "%VSWHERE%" (
-    for /f "usebackq tokens=*" %%i in (`"%VSWHERE%" -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe`) do (
-        set "MSBUILD=%%i"
-    )
-)
+:: Search for MSBuild via vswhere
+for /f "usebackq delims=" %%i in (`powershell -NoProfile -Command "& { if (Test-Path '${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe') { & '${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe' -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' } }"`) do set "MSBUILD=%%i"
+
 
 if defined MSBUILD (
-    echo [OK] MSBuild found at: "%MSBUILD%"
-    echo Building HD/Premium bot.sln (Release^|x64)...
-    "%MSBUILD%" "HD\Premium bot.sln" /p:Configuration=Release /p:Platform=x64
-    if %ERRORLEVEL% EQU 0 (
+    echo [OK] MSBuild found at: "!MSBUILD!"
+    echo Building HD/Premium bot.sln Release x64...
+    "!MSBUILD!" "HD\Premium bot.sln" /p:Configuration=Release /p:Platform=x64
+    if !ERRORLEVEL! EQU 0 (
         echo [OK] Build succeeded! Launching bot...
         start "" "HD\x64\Release\premium.exe"
         exit /b 0
@@ -58,8 +55,11 @@ if defined MSBUILD (
         exit /b 1
     )
 ) else (
-    echo [!] MSBuild not detected automatically.
-    echo     Please open 'HD\Premium bot.sln' in Visual Studio 2022 and build 'Release^|x64'.
+    echo [-] MSBuild not detected automatically.
+    echo     Please open HD\Premium bot.sln in Visual Studio 2022 and build Release x64.
     pause
     exit /b 1
 )
+
+
+

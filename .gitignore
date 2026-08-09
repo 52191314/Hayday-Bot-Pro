@@ -27,6 +27,8 @@ build/
 *build/
 bin/
 obj/
+**/bin/
+**/obj/
 .vs/
 .idea/
 .vscode/
@@ -37,8 +39,14 @@ obj/
 *.VC.db
 x64/
 x86/
+**/x64/
+**/x86/
 Debug/
 Release/
+Release_codex/
+**/Debug/
+**/Release/
+**/Release_codex/
 *.exe
 *.dll
 *.obj
@@ -48,6 +56,8 @@ Release/
 *.exp
 *.iobj
 *.ipdb
+docs/archive/
+
 
 # Local bot state
 nxrth_config.ini

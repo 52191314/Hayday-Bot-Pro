@@ -1,0 +1,10 @@
+{
+  "attempts": 250,
+  "failures": 239,
+  "generated_utc": "2026-05-07T10:39:02.431906+00:00",
+  "known_unique_end": 26,
+  "known_unique_start": 26,
+  "new_values_found": [],
+  "successes": 11,
+  "target_unique": 27
+}

@@ -1,0 +1,1 @@
+init=/init console=tty0 quiet androidboot.hardware=intel androidboot.console=tty0

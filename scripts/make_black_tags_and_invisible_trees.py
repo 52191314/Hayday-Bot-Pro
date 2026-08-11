@@ -10,8 +10,8 @@ from render_black_tag_assets import RenderParser
 
 
 REFERENCE_TAGS = {
-    "cow_pasture": ("Reference_Assets/cow_pasture_ref.png", "CP", "green_background"),
-    "feed_mill": ("Reference_Assets/feed_mill_ref.png", "FM", "alpha"),
+    "cow_pasture": ("network_study/Reference_Assets/cow_pasture_ref.png", "CP", "green_background"),
+    "feed_mill": ("network_study/Reference_Assets/feed_mill_ref.png", "FM", "alpha"),
 }
 
 TREE_ASSETS = [

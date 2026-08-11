@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "0DyYoY9bFLlMulLs4DluIw==": 1,
+    "TXKNN1ArtjKBJc2ljiqU8g==": 1,
+    "UjS3MX/EFs0qVATFMn2gOw==": 1,
+    "ZPGDNIgLEAT3TH4JpNj5yA==": 1,
+    "ho0laYGTlc0c8b6gkwCuUA==": 1
+  },
+  "failed_samples": 0,
+  "generated_utc": "2026-05-07T00:26:57.425661+00:00",
+  "successful_samples": 5,
+  "total_samples_requested": 5,
+  "unique_drop_group_values": 5
+}

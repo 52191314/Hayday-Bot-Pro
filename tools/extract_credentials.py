@@ -95,7 +95,7 @@ def main():
 
     # Prefer the live_farm snapshot (most recent active account)
     candidates = [
-        repo_root / "analysis_artifacts" / "pulled_data" / "2026-05-06_live_farm" / "storage_new.xml",
+        repo_root / "network_study" / "analysis_artifacts" / "pulled_data" / "2026-05-06_live_farm" / "storage_new.xml",
         repo_root / "Account_backup" / "Instance_0" / "account_1_storage_new.xml",
         repo_root / "Account_backup" / "Instance_0" / "account_2_storage_new.xml",
     ]
@@ -106,7 +106,7 @@ def main():
         if arg.isdigit():
             candidates = [repo_root / "Account_backup" / "Instance_0" / f"account_{arg}_storage_new.xml"]
         elif arg.lower() == "live":
-            candidates = [repo_root / "analysis_artifacts" / "pulled_data" / "2026-05-06_live_farm" / "storage_new.xml"]
+            candidates = [repo_root / "network_study" / "analysis_artifacts" / "pulled_data" / "2026-05-06_live_farm" / "storage_new.xml"]
         else:
             candidates = [Path(arg)]
 

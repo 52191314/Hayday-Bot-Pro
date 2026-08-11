@@ -1,0 +1,17 @@
+{
+  "attempts": 200,
+  "generated_utc": "2026-05-09T12:52:49.356255+00:00",
+  "instance_dir": "C:\\Users\\XY\\AppData\\Roaming\\NXRTH_Premium\\Backups\\Instance_0",
+  "max_attempts": 200,
+  "saved_count": 0,
+  "saved_slots": [],
+  "status": "partial",
+  "target_slots": [
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "target_token": "Y/o2rdafcnLxV9dA5WzN5w=="
+}

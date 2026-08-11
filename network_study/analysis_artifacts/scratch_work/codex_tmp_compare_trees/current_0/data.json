@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "kind": "sctx",
+  "original_file_name": "nature_new_0_trees_transparent_crop_state_markers.sctx",
+  "original_stem": "nature_new_0_trees_transparent_crop_state_markers",
+  "source_backup": "original.sctx",
+  "texture": "nature_new_0_trees_transparent_crop_state_markers.png",
+  "type": "ASTC_RGBA8_6x6",
+  "type_enum": 208,
+  "width": 1982,
+  "height": 2544,
+  "generate_mip_maps": false,
+  "mip_count": 1,
+  "unknown_flag": false,
+  "unknown_flag_1": true,
+  "compressed": false,
+  "streaming": {
+    "ids": [
+      3
+    ],
+    "textures": [
+      {
+        "texture": "nature_new_0_trees_transparent_crop_state_markers_variant_0.png",
+        "type": "ASTC_RGBA8_6x6",
+        "type_enum": 208,
+        "width": 247,
+        "height": 318
+      }
+    ]
+  },
+  "container": {
+    "identifier": "SCTX",
+    "compressed": false,
+    "payload_encoding": "raw",
+    "use_padding": true,
+    "unk1": 0,
+    "unk3": 0,
+    "unk5": 0,
+    "unk6": 0,
+    "flags": 12,
+    "texture_length": 2245504,
+    "root_chunk_length": 35744,
+    "mipmaps_chunk_length": 44,
+    "data_offset": 35808
+  },
+  "mip_levels": [
+    {
+      "index": 0,
+      "width": 1982,
+      "height": 2544,
+      "offset": 0,
+      "length": 2245504,
+      "hash_hex": "3ca999991cc3400b"
+    }
+  ]
+}

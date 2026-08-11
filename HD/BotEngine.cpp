@@ -4,6 +4,8 @@
 #include "Language.h"
 #include "Discord.h"
 #include "tesseract_ocr.h"
+#include "cpp/src/infra/AhjieCrypto.h"
+#include "cpp/src/infra/ActionDebugLog.h"
 #include <tesseract/baseapi.h>
 #include <leptonica/allheaders.h>
 #include "imgui.h"
@@ -1207,11 +1209,16 @@ static bool TryOpenOccupiedCrateFallbackGrid(int instanceId, int cropMode, int t
 
     for (const auto& slot : kFallbackCrateCenters) {
         if (!bot.isRunning) return false;
+        cv::Mat curScreen = CaptureInstanceScreen(instanceId, kAdbPath, bot.adbSerial);
+        if (!IsMarketViewLikelyVisible(curScreen, cropMode)) {
+            AddLog(instanceId, "Shop is not visible. Aborting fallback crate probing.", ImVec4(1.0f, 0.4f, 0.2f, 1.0f));
+            return false;
+        }
         AdbTap(instanceId, slot.x, slot.y);
         std::this_thread::sleep_for(std::chrono::milliseconds(effectiveTapWaitMs));
         cv::Mat verifyScreen = CaptureInstanceScreen(instanceId, kAdbPath, bot.adbSerial);
         if (IsOccupiedCrateEditPanelVisible(verifyScreen) || IsSalePanelVisible(verifyScreen)) return true;
-        if (!IsMarketViewLikelyVisible(verifyScreen, cropMode)) return true;
+        if (!IsMarketViewLikelyVisible(verifyScreen, cropMode)) return false;
     }
     return false;
 }
@@ -1756,11 +1763,17 @@ bool RunAdbCommand(int instanceId, std::string args) {
     std::string serial = g_Bots[instanceId].adbSerial;
     if (serial.empty()) return false;
 
+    if (args.find("input swipe") != std::string::npos) {
+        AppendActionDebugLog(instanceId, "SWIPE", "AdbSwipe", args);
+    }
+
     std::string cmd = "cmd.exe /c \"\"" + kAdbPath + "\" -s " + serial + " " + args + "\"";
     return RunCmdHidden(cmd);
 }
 // TAP FUNCTION TO TAP ON THE SCREEN
 void AdbTap(int instanceId, int x, int y) {
+    std::string detail = "(" + std::to_string(x) + ", " + std::to_string(y) + ")";
+    AppendActionDebugLog(instanceId, "TAP", "AdbTap", detail);
     RunAdbCommand(instanceId, "shell input tap " + std::to_string(x) + " " + std::to_string(y));
 }
 
@@ -2273,13 +2286,10 @@ void InjectImportantFiles(int instanceId) {
 
     std::thread([instanceId, exeDir, fontFile, zoomFile, minitouchFile]() {
         auto decryptNxrthToFile = [&](const std::string& nxPath, const std::string& tempPath) {
-            std::ifstream inFile(nxPath, std::ios::binary);
-            std::string encryptedData((std::istreambuf_iterator<char>(inFile)), std::istreambuf_iterator<char>());
-            inFile.close();
-
-            std::string rawData = DecryptXORHex(encryptedData, "NXRTH_NATURE_KEY");
-            if (rawData.empty()) {
-                AddLog(instanceId, "Error: Failed to decrypt " + nxPath, ImVec4(1, 0, 0, 1));
+            std::string rawData;
+            std::string decryptError;
+            if (!ahjie::DecryptFileToBytes(nxPath, ahjie::Purpose::Asset, rawData, decryptError)) {
+                AddLog(instanceId, "Error: Failed to decrypt " + nxPath + " (" + decryptError + ")", ImVec4(1, 0, 0, 1));
                 return false;
             }
 
@@ -2706,6 +2716,9 @@ bool AutoDetectTouchDevice(int instanceId) {
 void ExecuteDenseGridGesture(int instanceId, int startX, int startY, const std::vector<MatchResult>& fields) {
     if (fields.empty()) return;
 
+    std::string gestureDetail = "Start=(" + std::to_string(startX) + "," + std::to_string(startY) + "), TargetFields=" + std::to_string(fields.size());
+    AppendActionDebugLog(instanceId, "SWIPE_GRID", "MinitouchSweep", gestureDetail);
+
     AddLog(instanceId, "[INFO] Executing Sweep...", ImVec4(0.8f, 0.4f, 1.0f, 1.0f));
 
     // 1. FIND FIELD'S BORDER SO THE BOT CAN DRAG IT TO THE CORNER OF THE FIELDS.
@@ -2779,12 +2792,19 @@ void ExecuteDenseGridGesture(int instanceId, int startX, int startY, const std::
                     int cx1 = x1 + (int)((tX1 - x1) * t);
                     int cy1 = y1 + (int)((tY1 - y1) * t);
 
-                    std::string mCmd = "m 0 " + std::to_string(cx0) + " " + std::to_string(cy0) + " 50\n" +
-                        "m 1 " + std::to_string(cx1) + " " + std::to_string(cy1) + " 50\nc\n";
+                    // Add humanized micro-jitter to drag waypoints
+                    int jx0 = cx0 + (rand() % 5 - 2);
+                    int jy0 = cy0 + (rand() % 5 - 2);
+                    int jx1 = cx1 + (rand() % 5 - 2);
+                    int jy1 = cy1 + (rand() % 5 - 2);
+
+                    std::string mCmd = "m 0 " + std::to_string(jx0) + " " + std::to_string(jy0) + " 50\n" +
+                        "m 1 " + std::to_string(jx1) + " " + std::to_string(jy1) + " 50\nc\n";
                     send(sock, mCmd.c_str(), mCmd.length(), 0);
 
-                   
-                    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+                    // Micro-variable step delay (18ms - 23ms)
+                    int stepDelay = 18 + (rand() % 6);
+                    std::this_thread::sleep_for(std::chrono::milliseconds(stepDelay));
                 }
                 };
 
@@ -3173,18 +3193,11 @@ void RunSalesCycle(int instanceId, int accountIndex, bool isEmergency) {
         if (!SmartSleep(g_Intervals.shopEnterWait)) return;
 
         cv::Mat verifyScreen = CaptureInstanceScreen(instanceId, kAdbPath, bot.adbSerial);
-        if (IsMarketViewLikelyVisible(verifyScreen, bot.testCropMode)) {
+        if (IsMarketViewLikelyVisible(verifyScreen, bot.testCropMode) || FindBestCrossAny(verifyScreen).found) {
             shopOpened = true;
             break;
         }
-        if (!FindImage(verifyScreen, shop_templatePath, g_Thresholds.shopThreshold, false, 1.0f, false).found) {
-            AddLog(instanceId, "Shop icon disappeared after tap. Assuming the roadside shop opened and continuing.", ImVec4(1.0f, 0.85f, 0.2f, 1.0f));
-            shopOpened = true;
-            break;
-        }
-        else {
-            AddLog(instanceId, std::string(Tr("Shop click missed (Bug)! Retrying... (")) + std::to_string(tryCount) + "/3)", ImVec4(1, 0.5f, 0, 1));
-        }
+        AddLog(instanceId, std::string(Tr("Shop click missed! Retrying... (")) + std::to_string(tryCount) + "/3)", ImVec4(1, 0.5f, 0, 1));
     }
 
     if (!shopOpened) {
@@ -4428,6 +4441,16 @@ static void RunAccountFarmCycle(int instanceId, int accountIndex) {
             AddLog(instanceId, Tr("Emergency sales pass finished. Resuming harvest after emergency actions..."), ImVec4(0.8f, 0.4f, 1.0f, 1.0f));
             bot.statusText = Tr("Resuming Harvest...");
             harvestStatus = TryHarvest();
+
+            if (harvestStatus == 2) {
+                AddLog(instanceId, "SILO STILL FULL! Emergency sales freed 0 items. Setting Silo-Full cooldown to rotate slots.", ImVec4(1.0f, 0.3f, 0.3f, 1.0f));
+                account.isShopFullStuck = true;
+                account.lastShopCheckTime = std::chrono::steady_clock::now();
+                SetFarmFlowState(instanceId, account, FarmFlowState::WaitingForSiloFull, "Silo space unresolved, slot on cooldown");
+                state = FarmFlowState::CycleComplete;
+                break;
+            }
+
             state = FarmFlowState::Planting;
             break;
 

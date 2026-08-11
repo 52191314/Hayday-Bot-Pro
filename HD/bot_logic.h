@@ -362,19 +362,31 @@ struct TemplateThresholds {
 	float siloFullCrossThreshold = 0.70f;
 };
 
+constexpr int SCREENSHOT_MODE_WINAPI = 0;
+constexpr int SCREENSHOT_MODE_ADB = 1;
+extern int g_ScreenshotMode;
+
 struct IntervalSettings {
     int gameLoadWait = 22;
     int afterHarvestWait = 2800;
     int afterPlantWait = 2600;
+    int fieldTapWait = 250;
+    int menuCloseWait = 500;
+    int tapResponseWait = 400;
+    int pageLoadWait = 1000;
+    int shopSearchWait = 500;
     int shopEnterWait = 2000;
+    int crateOpenWait = 600;
     int crateClickWait = 800;
     int nextAccountWait = 2000;
     int coinCollectWait = 700;
     int productSelectWait = 500;
     int createSaleWait = 1000;
+    int saleConfirmWait = 500;
+    int siloBarnWait = 1500;
+    int accountLoadWait = 2000;
     bool autoZoomOutAfterMailbox = false;
     int mailboxZoomDelayMs = 5000;
-
 };
 
 
@@ -401,3 +413,4 @@ std::vector<MatchResult> FindEmptyFields(const cv::Mat& screen, bool isRecheck =
 
 std::string EncryptXORHex(const std::string& text, const std::string& key = "ISpentDaysForThisApp");
 std::string DecryptXORHex(const std::string& hexStr, const std::string& key = "ISpentDaysForThisApp");
+

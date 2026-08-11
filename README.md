@@ -55,9 +55,10 @@ flowchart TD
     end
 
     subgraph Core ["Bot Engine & Recognition"]
-        ADB["Background ADB Pipe Wrapper"]
+        WINAPI["WinAPI GDI Capture (CaptureWindowGDI)"]
+        MINITOUCH["Minitouch Stealth Touch Agent"]
         OCR["Tesseract OCR Engine"]
-        COLOR["Direct Color-State Matcher"]
+        COLOR["Direct HSV Color Matcher"]
     end
 
     subgraph Emulator ["Android Emulator Pool"]
@@ -67,23 +68,96 @@ flowchart TD
 
     UI --> CFG
     CFG <--> DPAPI
-    DPAPI --> AES
+    DPAPI <--> AES
     CFG --> Core
-    Core --> ADB
+    Core --> WINAPI
     Core --> OCR
     Core --> COLOR
-    ADB <--> E1
-    ADB <--> E2
+    Core --> MINITOUCH
+    MINITOUCH <--> E1
+    MINITOUCH <--> E2
+```
+
+---
+
+## 🌾 Streamlined Core Workflow
+
+```mermaid
+flowchart TD
+    Start["Start Bot Instance"] --> SelectSlot["1. Select Active Account Slot"]
+
+    SelectSlot --> CheckStuck{"Shop Blocked?"}
+    CheckStuck -- Yes --> ClearAd["Clear Shop Ad Cooldown"]
+    CheckStuck -- No --> AutoTom["2. Run Auto Tom Helper"]
+    ClearAd --> AutoTom
+
+    AutoTom --> Harvest["3. Harvest Crops"]
+    Harvest --> SiloCheck{"Silo 100% Full?"}
+
+    SiloCheck -- Yes --> EmergencySale["Run Emergency Sales Pass"]
+    EmergencySale --> SpaceCheck{"Silo Space Freed?"}
+    SpaceCheck -- No --> SiloCooldown["Set Silo-Full Cooldown & Skip Slot"]
+    SpaceCheck -- Yes --> Plant["4. Plant Empty Fields"]
+    SiloCheck -- No --> Plant
+
+    Plant --> SalesTrigger{"Run Sales?"}
+    SalesTrigger -- No --> NextSlot
+    SalesTrigger -- Yes --> OpenShop["5. Open Roadside Shop"]
+
+    OpenShop --> CollectCoins["Collect Gold & Free Crates"]
+    CollectCoins --> CrateCheck{"Empty Crate Available?"}
+
+    CrateCheck -- Yes --> ListCrop["List Crop at Configured Price"]
+    CrateCheck -- No --> AdCheck{"Ad Available?"}
+
+    AdCheck -- Yes --> PublishAd["Publish Newspaper Ad"]
+    AdCheck -- No --> ShopCooldown["Set Shop-Full Cooldown & Skip Slot"]
+
+    ListCrop --> NextSlot["6. Advance to Next Account Slot"]
+    PublishAd --> NextSlot
+    SiloCooldown --> NextSlot
+    ShopCooldown --> NextSlot
+```
+
+---
+
+## 👦 Auto Tom Helper Workflow
+
+```mermaid
+flowchart TD
+    Start["Account Slot Start"] --> CheckEnabled{"Auto Tom Enabled?"}
+    CheckEnabled -- No --> SkipTom["Proceed to Harvest & Plant"]
+    CheckEnabled -- Yes --> CheckCooldown{"Tom Awake? (nextTomTime <= now)"}
+
+    CheckCooldown -- Sleeping --> SkipTom
+    CheckCooldown -- Awake --> OpenTom["Tap Tom Crate on Farm"]
+
+    OpenTom --> SelectCategory["Select Barn or Silo Tab"]
+    SelectCategory --> InputItem["Type Item Name via ADB"]
+    InputItem --> ConfirmSearch["Confirm Search"]
+
+    ConfirmSearch --> WaitReturn["Wait 30s for Tom Search"]
+    WaitReturn --> ChooseStack["Select Max Quantity Crate"]
+    ChooseStack --> CoinCheck{"Coins Sufficient?"}
+
+    CoinCheck -- Low Coins --> FallbackStack["Fallback to Mid / Min Stack"]
+    CoinCheck -- Ok --> ConfirmPurchase["Confirm Purchase"]
+    FallbackStack --> ConfirmPurchase
+
+    ConfirmPurchase --> WaitDelivery["Wait 30s for Tom Delivery"]
+    WaitDelivery --> CollectItems["Tap Balloons to Collect to Barn/Silo"]
+    CollectItems --> SetCooldown["Set 2-Hour Cooldown"]
+    SetCooldown --> SkipTom
 ```
 
 ---
 
 ## 🚀 Key Features
 
-* **⚡ Ultra-Low CPU Footprint**: Built entirely in native C++20 with DirectX/ImGui rendering—no heavy Python runtimes or Electron wrappers.
+* **⚡ Zero-Disk-Write WinAPI Engine**: Captures host emulator window framebuffers directly via Windows GDI (`CaptureWindowGDI`) without slow disk PNG writes or ADB delays.
 * **🔐 Hardware-Protected Credentials (`.Ahjie`)**: Stores account profiles in AES-256-GCM encrypted format tied to machine identity via Windows DPAPI.
-* **👁️ Precision OCR & Visual State Detection**: Integrated Tesseract OCR reads level numbers, coin balances, diamond counts, and item quantities accurately.
-* **🔄 Multi-Instance Background Rotation**: Rotates through minimized MEmu or LDPlayer instances without taking over user mouse or keyboard.
+* **👁️ Precision OCR & HSV Color Detection**: Uses fast HSV color segmentation for crops (Cyan/Blue/Pink/Mint/Purple) and empty soil (Magenta), combined with Tesseract OCR for coin, diamond, and storage level tracking.
+* **🔄 Anti-Deadlock Multi-Instance Rotation**: Features non-blocking Silo-Full recovery, shop ad cooldown management, and automated background account slot rotation.
 
 ---
 
@@ -93,10 +167,10 @@ For optimal OCR accuracy and pixel state matching, ensure your emulator matches 
 
 | Parameter | Recommended Setting | Note |
 | :--- | :--- | :--- |
-| **Resolution** | `640 x 480` | Required for OCR alignment |
+| **Resolution** | `640 x 480` | Strictly required for coordinate & OCR alignment |
 | **DPI** | `100 DPI` | Required for coordinate mapping |
 | **Graphics Engine** | `DirectX` | Prevents frame buffer tearing |
-| **Permissions** | `Root Enabled` | Allows background touch routing |
+| **Permissions** | `Root Enabled` | Allows background touch routing via Minitouch |
 | **In-Game Language**| `English` | Required for Tesseract traineddata |
 
 ---

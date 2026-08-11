@@ -30,9 +30,9 @@ This workspace is a multi-repository, multi-language environment centered around
 | `SESSION_HISTORY.md` | Log of research, debug steps, and analysis sessions. |
 | `docs/bot-architecture.md` | High-level system design: visual injection, emulator coordination, and account rotation. |
 | `docs/code-evaluation-framework.md` | Project Wheat code-quality audit rubric (surfaces, scores, checklists). |
-| `docs/storage-encryption.md` | Details on `storage_new.xml` AES-128-ECB decryption/encryption. |
-| `docs/sctx-xcoder-patching.md` | Workflow for patching texture files with the XCoder toolchain. |
-| `docs/system-cert-injection-and-network-analysis.md` | Setup guide for mitmproxy CA trust in MEmu. |
+| `network_study/docs/storage-encryption.md` | Details on `storage_new.xml` AES-128-ECB decryption/encryption. |
+| `network_study/docs/sctx-xcoder-patching.md` | Workflow for patching texture files with the XCoder toolchain. |
+| `network_study/docs/system-cert-injection-and-network-analysis.md` | Setup guide for mitmproxy CA trust in MEmu. |
 | `docs/ahjie-encryption.md` | Format analysis of `.Ahjie` encrypted payloads. |
 
 ---
@@ -41,8 +41,8 @@ This workspace is a multi-repository, multi-language environment centered around
 
 These folders are excluded from Git version control due to size or transient nature:
 - `HD/vcpkg_installed/` — Local C++ dependencies (managed by vcpkg).
-- `analysis_artifacts/` (~472 MB) — Historical dumps from reverse engineering (read-only reference).
+- `network_study/analysis_artifacts/` (~472 MB) — Historical dumps from reverse engineering (read-only reference).
 - `source_packages/` (~429 MB) — Untouched and backup upstream APKs/APKM bundles.
 - `third_party/` (~612 MB) — Prebuilt reverse engineering tools (blutter, pc-dart, zygisk bundles).
-- `Reference_Assets/` (~52 MB) — Flash `.fla` source vectors for animal/building assets.
+- `network_study/Reference_Assets/` (~52 MB) — Flash `.fla` source vectors for animal/building assets.
 - `venv_frida_16_5_6/` (~80 MB) — Python virtual environment for Frida.

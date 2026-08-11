@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "/iyEXNO/aVGkepdL2jTGvw==": 1,
+    "0DyYoY9bFLlMulLs4DluIw==": 2,
+    "2KkQmlKTdiX0EJ4nraacRQ==": 2,
+    "2M5AGA8P7Bi43GVxol7xJQ==": 4,
+    "6hN2iWcjO7L64as2ecPD+A==": 4,
+    "AQGSk0QIJwUE/5cDG9PuNQ==": 2,
+    "FP8NMEcEAYL4fqaWAgnA+Q==": 1,
+    "Jl5SbAzoQwaeg2RjwlcQOw==": 2,
+    "JyQYP8z7U7/pjnSOGOPb2A==": 1,
+    "K9t6nqOjkfMlMXxpMk1RkA==": 1,
+    "TXKNN1ArtjKBJc2ljiqU8g==": 2,
+    "U0T54PrutCEs/ZcLH4JaNw==": 1,
+    "U7LGjFbjcjqnLLaECHNnYg==": 3,
+    "UjS3MX/EFs0qVATFMn2gOw==": 1,
+    "Y/o2rdafcnLxV9dA5WzN5w==": 1,
+    "ZPGDNIgLEAT3TH4JpNj5yA==": 2,
+    "a/kqNh1qfhLbR59W/DZXAw==": 1,
+    "albqTh4suymNYvoeYJW8xQ==": 5,
+    "bLYR4rRV4nyh0dHwrmv7mQ==": 4,
+    "dqIbyTvSRWefYz3hSclnhQ==": 1,
+    "f511juiL1/Tp/k/tEaLdow==": 3,
+    "ho0laYGTlc0c8b6gkwCuUA==": 1,
+    "iDAgilwxSHVWvIIT50RGFw==": 1,
+    "ntmNPvN5kt8QTw4Y6JQ+Ag==": 4
+  },
+  "failed_samples": 0,
+  "generated_utc": "2026-05-07T09:32:43.666266+00:00",
+  "successful_samples": 50,
+  "total_samples_requested": 50,
+  "unique_drop_group_values": 24
+}

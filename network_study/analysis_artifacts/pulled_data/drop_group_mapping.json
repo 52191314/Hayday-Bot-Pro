@@ -1,0 +1,17 @@
+{
+  "values": {
+    "Y/o2rdafcnLxV9dA5WzN5w==": {
+      "label": "High Tape (slot 4)",
+      "notes": "User-confirmed slot 4 group with high tape drops",
+      "updated_utc": "2026-05-07T01:00:20.819017+00:00",
+      "decrypted_value": "21"
+    },
+    "dqIbyTvSRWefYz3hSclnhQ==": {
+      "label": "Panel",
+      "notes": "Known from guide",
+      "rate": "unknown",
+      "updated_utc": "2026-05-06T23:35:47.796688+00:00",
+      "decrypted_value": "13"
+    }
+  }
+}

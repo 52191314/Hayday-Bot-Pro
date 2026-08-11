@@ -54,7 +54,7 @@ Score each surface independently. Primary files first; related second.
 | Inject payloads | `AccountFiles.cpp` → `InjectImportantFiles` |
 | HSV ranges / crop helpers | `HD/bot_logic.cpp` (`GetCropStateHsvRange`, field scanners) |
 | Payload rebuild | `tools/rebuild_hayday_sctx_payloads.py` (outside `HD/`, but bot-critical) |
-| Marker contract docs | `docs/sctx-xcoder-patching.md`, `docs/bot-architecture.md` |
+| Marker contract docs | `network_study/docs/sctx-xcoder-patching.md`, `docs/bot-architecture.md` |
 
 **Look for:** missing optional `nature_new_3.sctx` not aborting; inject after account load; markers still visible; no recursive mask floods.
 
@@ -127,7 +127,7 @@ Score each surface independently. Primary files first; related second.
 | `.Ahjie` crypto | `HD/cpp/src/infra/AhjieCrypto.cpp` |
 | Paths / backups | `Paths.cpp`, `AccountFiles.cpp` |
 | Config | `Config.cpp` + legacy in `premium gui.cpp` / `serialization.cpp` |
-| Docs | `docs/ahjie-encryption.md`, `docs/storage-encryption.md` |
+| Docs | `docs/ahjie-encryption.md`, `network_study/docs/storage-encryption.md` |
 
 **Look for:** migrate-from-`.nxrth` safety, validate XML before write, no plaintext secrets in logs, AppData layout consistency.
 

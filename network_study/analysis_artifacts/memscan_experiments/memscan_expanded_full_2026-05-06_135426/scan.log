@@ -1,0 +1,369 @@
+[xml] pairs=16 encrypted_names=16 encrypted_values=16
+[xml] sample 1HTspOFTiOQkMVxDU8YJbg== -> zkxEY64cWWRz6czpcFwRfg==
+[xml] sample 188TiY4/DlLTq/faJwozqw== -> pfuAKsYZ1Llg/B0PwBIUcw==
+[xml] sample mDIdolGv+XGA123Oskxckw== -> IYvLi41s7UcPzT4Xnbq70g==
+[xml] sample CKGR6n8P/aApTyM8zUw5HQ== -> ELDh5rgo56ITeSNWqDR+iw==
+[pid] 22061
+[scan] numpy=yes step=4 phases=1
+[ranges] selected_ranges=693 chunks=165 total=1023.7 MiB
+  66f4000-67a0000 rw-p 688 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+  67e4000-6836000 rw-p 328 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+  683c000-6840000 rw-p 16 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+  9d49000-9d4c000 rw-p 12 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libflutter.so
+  ae90000-ae91000 rw-p 4 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libapp.so
+  c158000-c168000 rw-p 64 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+  5290000-6290000 r--p 16384 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+  628f000-6611000 r--p 3592 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+  6614000-66f1000 r--p 884 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+  6836000-683a000 r--p 16 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+  9290000-96f2000 r--p 4488 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libflutter.so
+  9701000-9cc5000 r--p 5904 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libflutter.so
+  9cd4000-9d3a000 r--p 408 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libflutter.so
+  a290000-ae87000 r--p 12252 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libapp.so
+  ba90000-baec000 r--p 368 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+  baec000-bb4e000 r--p 392 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+  bb4e000-bc18000 r--p 808 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+  bc18000-c0f9000 r--p 4996 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+  c0f9000-c126000 r--p 180 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+  c129000-c155000 r--p 176 KiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+  7f886105e000-7f886105f000 rw-p 4 KiB /system/lib64/libcrypto.so
+  7f8860f0d000-7f886104c000 r-xp 1276 KiB /system/lib64/libcrypto.so
+  7f886104d000-7f886105e000 r--p 68 KiB /system/lib64/libcrypto.so
+  12c00000-13680000 rw-p 10752 KiB /dev/ashmem/dalvik-main space (region space) (deleted)
+  13700000-13740000 rw-p 256 KiB /dev/ashmem/dalvik-main space (region space) (deleted)
+  139c0000-13a00000 rw-p 256 KiB /dev/ashmem/dalvik-main space (region space) (deleted)
+  13a40000-13b00000 rw-p 768 KiB /dev/ashmem/dalvik-main space (region space) (deleted)
+  13b80000-13bc0000 rw-p 256 KiB /dev/ashmem/dalvik-main space (region space) (deleted)
+  13c00000-13cc0000 rw-p 768 KiB /dev/ashmem/dalvik-main space (region space) (deleted)
+  13d00000-13d80000 rw-p 512 KiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[dump] 1/165 66f4000-67a0000 0.67 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+[progress] chunks=1/165 schedule_hits=0 unique_keys=0 elapsed=0.8s
+[dump] 2/165 67e4000-6836000 0.32 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+[progress] chunks=2/165 schedule_hits=0 unique_keys=0 elapsed=1.3s
+[dump] 3/165 683c000-6840000 0.02 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+[progress] chunks=3/165 schedule_hits=0 unique_keys=0 elapsed=1.8s
+[dump] 4/165 9d49000-9d4c000 0.01 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libflutter.so
+[progress] chunks=4/165 schedule_hits=0 unique_keys=0 elapsed=2.2s
+[dump] 5/165 ae90000-ae91000 0.00 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libapp.so
+[progress] chunks=5/165 schedule_hits=0 unique_keys=0 elapsed=2.7s
+[dump] 6/165 c158000-c168000 0.06 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+[progress] chunks=6/165 schedule_hits=0 unique_keys=0 elapsed=3.5s
+[dump] 7/165 5290000-6290000 16.00 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+[progress] chunks=7/165 schedule_hits=0 unique_keys=0 elapsed=9.0s
+[dump] 8/165 628f000-6611000 3.51 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+[progress] chunks=8/165 schedule_hits=0 unique_keys=0 elapsed=10.7s
+[dump] 9/165 6614000-66f1000 0.86 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+[progress] chunks=9/165 schedule_hits=0 unique_keys=0 elapsed=12.2s
+[dump] 10/165 6836000-683a000 0.02 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libg.so
+[progress] chunks=10/165 schedule_hits=0 unique_keys=0 elapsed=13.0s
+[dump] 11/165 9290000-96f2000 4.38 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libflutter.so
+[progress] chunks=11/165 schedule_hits=0 unique_keys=0 elapsed=16.6s
+[dump] 12/165 9701000-9cc5000 5.77 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libflutter.so
+[progress] chunks=12/165 schedule_hits=0 unique_keys=0 elapsed=19.8s
+[dump] 13/165 9cd4000-9d3a000 0.40 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libflutter.so
+[progress] chunks=13/165 schedule_hits=0 unique_keys=0 elapsed=21.0s
+[dump] 14/165 a290000-ae87000 11.96 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libapp.so
+[progress] chunks=14/165 schedule_hits=0 unique_keys=0 elapsed=25.8s
+[dump] 15/165 ba90000-baec000 0.36 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+[progress] chunks=15/165 schedule_hits=0 unique_keys=0 elapsed=26.7s
+[dump] 16/165 baec000-bb4e000 0.38 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+[progress] chunks=16/165 schedule_hits=0 unique_keys=0 elapsed=27.3s
+[dump] 17/165 bb4e000-bc18000 0.79 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+[progress] chunks=17/165 schedule_hits=0 unique_keys=0 elapsed=27.9s
+[dump] 18/165 bc18000-c0f9000 4.88 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+[progress] chunks=18/165 schedule_hits=0 unique_keys=0 elapsed=29.4s
+[dump] 19/165 c0f9000-c126000 0.18 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+[progress] chunks=19/165 schedule_hits=0 unique_keys=0 elapsed=29.9s
+[dump] 20/165 c129000-c155000 0.17 MiB /data/app/com.supercell.hayday-AlGgz9ix3qihOBzzZV2rxw==/lib/arm64/libsupercell_hayday.so
+[progress] chunks=20/165 schedule_hits=0 unique_keys=0 elapsed=30.4s
+[dump] 21/165 7f886105e000-7f886105f000 0.00 MiB /system/lib64/libcrypto.so
+[progress] chunks=21/165 schedule_hits=0 unique_keys=0 elapsed=30.9s
+[dump] 22/165 7f8860f0d000-7f886104c000 1.25 MiB /system/lib64/libcrypto.so
+[progress] chunks=22/165 schedule_hits=0 unique_keys=0 elapsed=31.8s
+[dump] 23/165 7f886104d000-7f886105e000 0.07 MiB /system/lib64/libcrypto.so
+[progress] chunks=23/165 schedule_hits=0 unique_keys=0 elapsed=32.3s
+[dump] 24/165 12c00000-13680000 10.50 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=24/165 schedule_hits=0 unique_keys=0 elapsed=35.2s
+[dump] 25/165 13700000-13740000 0.25 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=25/165 schedule_hits=0 unique_keys=0 elapsed=35.7s
+[dump] 26/165 139c0000-13a00000 0.25 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=26/165 schedule_hits=0 unique_keys=0 elapsed=36.4s
+[dump] 27/165 13a40000-13b00000 0.75 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=27/165 schedule_hits=0 unique_keys=0 elapsed=37.1s
+[dump] 28/165 13b80000-13bc0000 0.25 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=28/165 schedule_hits=0 unique_keys=0 elapsed=37.7s
+[dump] 29/165 13c00000-13cc0000 0.75 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=29/165 schedule_hits=0 unique_keys=0 elapsed=38.5s
+[dump] 30/165 13d00000-13d80000 0.50 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=30/165 schedule_hits=0 unique_keys=0 elapsed=39.0s
+[dump] 31/165 13e00000-13e80000 0.50 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=31/165 schedule_hits=0 unique_keys=0 elapsed=39.7s
+[dump] 32/165 13f00000-14000000 1.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=32/165 schedule_hits=0 unique_keys=0 elapsed=40.6s
+[dump] 33/165 14040000-14080000 0.25 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=33/165 schedule_hits=0 unique_keys=0 elapsed=41.1s
+[dump] 34/165 140c0000-14140000 0.50 MiB /dev/ashmem/dalvik-main space (region space) (deleted)
+[progress] chunks=34/165 schedule_hits=0 unique_keys=0 elapsed=41.8s
+[dump] 35/165 14140000-15140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=35/165 schedule_hits=0 unique_keys=0 elapsed=47.9s
+[dump] 36/165 1513f000-16140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=36/165 schedule_hits=0 unique_keys=0 elapsed=53.7s
+[dump] 37/165 1613f000-17140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=37/165 schedule_hits=0 unique_keys=0 elapsed=61.0s
+[dump] 38/165 1713f000-18140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=38/165 schedule_hits=0 unique_keys=0 elapsed=66.1s
+[dump] 39/165 1813f000-19140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=39/165 schedule_hits=0 unique_keys=0 elapsed=70.6s
+[dump] 40/165 1913f000-1a140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=40/165 schedule_hits=0 unique_keys=0 elapsed=76.1s
+[dump] 41/165 1a13f000-1b140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=41/165 schedule_hits=0 unique_keys=0 elapsed=79.9s
+[dump] 42/165 1b13f000-1c140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=42/165 schedule_hits=0 unique_keys=0 elapsed=83.9s
+[dump] 43/165 1c13f000-1d140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=43/165 schedule_hits=0 unique_keys=0 elapsed=88.4s
+[dump] 44/165 1d13f000-1e140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=44/165 schedule_hits=0 unique_keys=0 elapsed=92.4s
+[dump] 45/165 1e13f000-1f140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=45/165 schedule_hits=0 unique_keys=0 elapsed=99.0s
+[dump] 46/165 1f13f000-20140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=46/165 schedule_hits=0 unique_keys=0 elapsed=103.0s
+[dump] 47/165 2013f000-21140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=47/165 schedule_hits=0 unique_keys=0 elapsed=107.6s
+[dump] 48/165 2113f000-22140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=48/165 schedule_hits=0 unique_keys=0 elapsed=111.5s
+[dump] 49/165 2213f000-23140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=49/165 schedule_hits=0 unique_keys=0 elapsed=115.2s
+[dump] 50/165 2313f000-24140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=50/165 schedule_hits=0 unique_keys=0 elapsed=119.0s
+[dump] 51/165 2413f000-25140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=51/165 schedule_hits=0 unique_keys=0 elapsed=122.6s
+[dump] 52/165 2513f000-26140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=52/165 schedule_hits=0 unique_keys=0 elapsed=126.2s
+[dump] 53/165 2613f000-27140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=53/165 schedule_hits=0 unique_keys=0 elapsed=134.5s
+[dump] 54/165 2713f000-28140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=54/165 schedule_hits=0 unique_keys=0 elapsed=214.1s
+[dump] 55/165 2813f000-29140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=55/165 schedule_hits=0 unique_keys=0 elapsed=255.3s
+[dump] 56/165 2913f000-2a140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=56/165 schedule_hits=0 unique_keys=0 elapsed=260.5s
+[dump] 57/165 2a13f000-2b140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=57/165 schedule_hits=0 unique_keys=0 elapsed=264.8s
+[dump] 58/165 2b13f000-2c140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=58/165 schedule_hits=0 unique_keys=0 elapsed=268.4s
+[dump] 59/165 2c13f000-2d140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=59/165 schedule_hits=0 unique_keys=0 elapsed=272.2s
+[dump] 60/165 2d13f000-2e140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=60/165 schedule_hits=0 unique_keys=0 elapsed=276.7s
+[dump] 61/165 2e13f000-2f140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=61/165 schedule_hits=0 unique_keys=0 elapsed=281.3s
+[dump] 62/165 2f13f000-30140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=62/165 schedule_hits=0 unique_keys=0 elapsed=286.6s
+[dump] 63/165 3013f000-31140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=63/165 schedule_hits=0 unique_keys=0 elapsed=290.5s
+[dump] 64/165 3113f000-32140000 16.00 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=64/165 schedule_hits=0 unique_keys=0 elapsed=294.5s
+[dump] 65/165 3213f000-32c00000 10.75 MiB /dev/ashmem/dalvik-main space (region space) (deleted) [prefix]
+[progress] chunks=65/165 schedule_hits=0 unique_keys=0 elapsed=296.9s
+[dump] 66/165 40094000-4009b000 0.03 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=66/165 schedule_hits=0 unique_keys=0 elapsed=297.3s
+[dump] 67/165 40192000-40199000 0.03 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=67/165 schedule_hits=0 unique_keys=0 elapsed=297.7s
+[dump] 68/165 403ce000-403d8000 0.04 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=68/165 schedule_hits=0 unique_keys=0 elapsed=298.1s
+[dump] 69/165 4064f000-40655000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=69/165 schedule_hits=0 unique_keys=0 elapsed=299.0s
+[dump] 70/165 408ce000-40937000 0.41 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=70/165 schedule_hits=0 unique_keys=0 elapsed=299.7s
+[dump] 71/165 40ce3000-40ceb000 0.03 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=71/165 schedule_hits=0 unique_keys=0 elapsed=300.9s
+[dump] 72/165 40d07000-40d0b000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=72/165 schedule_hits=0 unique_keys=0 elapsed=301.8s
+[dump] 73/165 40ea8000-40ead000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=73/165 schedule_hits=0 unique_keys=0 elapsed=302.4s
+[dump] 74/165 40f64000-40f6a000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=74/165 schedule_hits=0 unique_keys=0 elapsed=303.0s
+[dump] 75/165 40fbc000-40fc0000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=75/165 schedule_hits=0 unique_keys=0 elapsed=303.8s
+[dump] 76/165 41058000-41062000 0.04 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=76/165 schedule_hits=0 unique_keys=0 elapsed=304.5s
+[dump] 77/165 413c0000-413c4000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=77/165 schedule_hits=0 unique_keys=0 elapsed=305.2s
+[dump] 78/165 41407000-4140c000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=78/165 schedule_hits=0 unique_keys=0 elapsed=306.1s
+[dump] 79/165 41421000-41428000 0.03 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=79/165 schedule_hits=0 unique_keys=0 elapsed=307.1s
+[dump] 80/165 41476000-414d8000 0.38 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=80/165 schedule_hits=0 unique_keys=0 elapsed=308.0s
+[dump] 81/165 41555000-4155a000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=81/165 schedule_hits=0 unique_keys=0 elapsed=308.6s
+[dump] 82/165 4161e000-4162b000 0.05 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=82/165 schedule_hits=0 unique_keys=0 elapsed=309.2s
+[dump] 83/165 41728000-4172d000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=83/165 schedule_hits=0 unique_keys=0 elapsed=309.9s
+[dump] 84/165 4172d000-41739000 0.05 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=84/165 schedule_hits=0 unique_keys=0 elapsed=310.5s
+[dump] 85/165 41793000-41799000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=85/165 schedule_hits=0 unique_keys=0 elapsed=311.6s
+[dump] 86/165 4179e000-417a9000 0.04 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=86/165 schedule_hits=0 unique_keys=0 elapsed=312.5s
+[dump] 87/165 4189b000-418a1000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=87/165 schedule_hits=0 unique_keys=0 elapsed=313.4s
+[dump] 88/165 419ce000-419d3000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=88/165 schedule_hits=0 unique_keys=0 elapsed=314.3s
+[dump] 89/165 419df000-419e5000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=89/165 schedule_hits=0 unique_keys=0 elapsed=315.2s
+[dump] 90/165 41ade000-41aed000 0.06 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=90/165 schedule_hits=0 unique_keys=0 elapsed=315.9s
+[dump] 91/165 41b4d000-41b52000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=91/165 schedule_hits=0 unique_keys=0 elapsed=316.8s
+[dump] 92/165 41da0000-41da5000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=92/165 schedule_hits=0 unique_keys=0 elapsed=317.3s
+[dump] 93/165 41eea000-41eee000 0.02 MiB /dev/ashmem/dalvik-large object space allocation (deleted)
+[progress] chunks=93/165 schedule_hits=0 unique_keys=0 elapsed=317.8s
+[dump] 94/165 41eee000-42eee000 16.00 MiB /dev/ashmem/dalvik-data-code-cache (deleted)
+[progress] chunks=94/165 schedule_hits=0 unique_keys=0 elapsed=325.7s
+[dump] 95/165 42eed000-43eee000 16.00 MiB /dev/ashmem/dalvik-data-code-cache (deleted)
+[progress] chunks=95/165 schedule_hits=0 unique_keys=0 elapsed=330.0s
+[dump] 96/165 75ad9000-75c29000 1.31 MiB /dev/ashmem/dalvik-zygote space (deleted)
+[progress] chunks=96/165 schedule_hits=0 unique_keys=0 elapsed=330.7s
+[dump] 97/165 75c29000-75c2b000 0.01 MiB /dev/ashmem/dalvik-non moving space (deleted)
+[progress] chunks=97/165 schedule_hits=0 unique_keys=0 elapsed=331.1s
+[dump] 98/165 75c2b000-75c44000 0.10 MiB /dev/ashmem/dalvik-non moving space (deleted)
+[progress] chunks=98/165 schedule_hits=0 unique_keys=0 elapsed=331.7s
+[dump] 99/165 78ada000-79ad9000 16.00 MiB /dev/ashmem/dalvik-non moving space (deleted)
+[progress] chunks=99/165 schedule_hits=0 unique_keys=0 elapsed=334.9s
+[dump] 100/165 7f87d7858000-7f87d7953000 0.98 MiB /dev/ashmem/dalvik-allocspace non moving space mark-bitmap 1 (deleted)
+[progress] chunks=100/165 schedule_hits=0 unique_keys=0 elapsed=335.5s
+[dump] 101/165 7f87d7953000-7f87d7a4e000 0.98 MiB /dev/ashmem/dalvik-allocspace non moving space live-bitmap 1 (deleted)
+[progress] chunks=101/165 schedule_hits=0 unique_keys=0 elapsed=336.0s
+[dump] 102/165 7f87dd0a0000-7f87dd1a0000 1.00 MiB /dev/ashmem/dalvik-allocspace zygote / non moving space mark-bitmap 0 (deleted)
+[progress] chunks=102/165 schedule_hits=0 unique_keys=0 elapsed=336.6s
+[dump] 103/165 7f87dd1a0000-7f87dd2a0000 1.00 MiB /dev/ashmem/dalvik-allocspace zygote / non moving space live-bitmap 0 (deleted)
+[progress] chunks=103/165 schedule_hits=0 unique_keys=0 elapsed=337.3s
+[dump] 104/165 8000-a000 0.01 MiB 
+[progress] chunks=104/165 schedule_hits=0 unique_keys=0 elapsed=337.7s
+[dump] 105/165 34d1000-34d7000 0.02 MiB 
+[progress] chunks=105/165 schedule_hits=0 unique_keys=0 elapsed=338.1s
+[dump] 106/165 37d8000-37df000 0.03 MiB 
+[progress] chunks=106/165 schedule_hits=0 unique_keys=0 elapsed=338.5s
+[dump] 107/165 3944000-3945000 0.00 MiB 
+[progress] chunks=107/165 schedule_hits=0 unique_keys=0 elapsed=338.9s
+[dump] 108/165 3bb0000-3bef000 0.25 MiB 
+[progress] chunks=108/165 schedule_hits=0 unique_keys=0 elapsed=339.4s
+[dump] 109/165 4fc1000-502a000 0.41 MiB 
+[progress] chunks=109/165 schedule_hits=0 unique_keys=0 elapsed=340.2s
+[dump] 110/165 67a0000-67e3000 0.26 MiB 
+[progress] chunks=110/165 schedule_hits=0 unique_keys=0 elapsed=341.1s
+[dump] 111/165 7ad1000-7ad7000 0.02 MiB 
+[progress] chunks=111/165 schedule_hits=0 unique_keys=0 elapsed=342.6s
+[dump] 112/165 7da9000-7daa000 0.00 MiB 
+[progress] chunks=112/165 schedule_hits=0 unique_keys=0 elapsed=343.6s
+[dump] 113/165 9d4c000-9d5d000 0.07 MiB 
+[progress] chunks=113/165 schedule_hits=0 unique_keys=0 elapsed=345.6s
+[dump] 114/165 b5ed000-b5f6000 0.04 MiB 
+[progress] chunks=114/165 schedule_hits=0 unique_keys=0 elapsed=346.5s
+[dump] 115/165 b884000-b887000 0.01 MiB 
+[progress] chunks=115/165 schedule_hits=0 unique_keys=0 elapsed=347.3s
+[dump] 116/165 b982000-b98c000 0.04 MiB 
+[progress] chunks=116/165 schedule_hits=0 unique_keys=0 elapsed=348.3s
+[dump] 117/165 c168000-c175000 0.05 MiB 
+[progress] chunks=117/165 schedule_hits=0 unique_keys=0 elapsed=348.9s
+[dump] 118/165 d084000-d087000 0.01 MiB 
+[progress] chunks=118/165 schedule_hits=0 unique_keys=0 elapsed=349.5s
+[dump] 119/165 d1c1000-d22a000 0.41 MiB 
+[progress] chunks=119/165 schedule_hits=0 unique_keys=0 elapsed=350.1s
+[dump] 120/165 d401000-d403000 0.01 MiB 
+[progress] chunks=120/165 schedule_hits=0 unique_keys=0 elapsed=350.7s
+[dump] 121/165 d403000-d404000 0.00 MiB 
+[progress] chunks=121/165 schedule_hits=0 unique_keys=0 elapsed=351.4s
+[dump] 122/165 d404000-e404000 16.00 MiB 
+[progress] chunks=122/165 schedule_hits=0 unique_keys=0 elapsed=358.4s
+[dump] 123/165 e403000-f404000 16.00 MiB 
+[progress] chunks=123/165 schedule_hits=0 unique_keys=0 elapsed=364.4s
+[dump] 124/165 f403000-10404000 16.00 MiB 
+[progress] chunks=124/165 schedule_hits=0 unique_keys=0 elapsed=371.4s
+[dump] 125/165 10403000-11294000 14.57 MiB 
+[progress] chunks=125/165 schedule_hits=0 unique_keys=0 elapsed=377.8s
+[dump] 126/165 11294000-11298000 0.02 MiB 
+[progress] chunks=126/165 schedule_hits=0 unique_keys=0 elapsed=378.3s
+[dump] 127/165 7246f000-72470000 0.00 MiB 
+[progress] chunks=127/165 schedule_hits=0 unique_keys=0 elapsed=378.8s
+[dump] 128/165 72ac3000-72ac4000 0.00 MiB 
+[progress] chunks=128/165 schedule_hits=0 unique_keys=0 elapsed=379.5s
+[dump] 129/165 72e05000-72e06000 0.00 MiB 
+[progress] chunks=129/165 schedule_hits=0 unique_keys=0 elapsed=380.1s
+[dump] 130/165 72ec7000-72ec8000 0.00 MiB 
+[progress] chunks=130/165 schedule_hits=0 unique_keys=0 elapsed=380.7s
+[dump] 131/165 72f7f000-72f80000 0.00 MiB 
+[progress] chunks=131/165 schedule_hits=0 unique_keys=0 elapsed=381.4s
+[dump] 132/165 730ec000-730ed000 0.00 MiB 
+[progress] chunks=132/165 schedule_hits=0 unique_keys=0 elapsed=382.0s
+[dump] 133/165 7323b000-7323c000 0.00 MiB 
+[progress] chunks=133/165 schedule_hits=0 unique_keys=0 elapsed=382.7s
+[dump] 134/165 741c7000-741c9000 0.01 MiB 
+[progress] chunks=134/165 schedule_hits=0 unique_keys=0 elapsed=383.8s
+[dump] 135/165 75768000-75769000 0.00 MiB 
+[progress] chunks=135/165 schedule_hits=0 unique_keys=0 elapsed=384.7s
+[dump] 136/165 75a41000-75a42000 0.00 MiB 
+[progress] chunks=136/165 schedule_hits=0 unique_keys=0 elapsed=385.3s
+[dump] 137/165 75a81000-75a82000 0.00 MiB 
+[progress] chunks=137/165 schedule_hits=0 unique_keys=0 elapsed=386.0s
+[dump] 138/165 55fdc7f26000-55fdc7f28000 0.01 MiB 
+[progress] chunks=138/165 schedule_hits=0 unique_keys=0 elapsed=386.7s
+[dump] 139/165 7f8600000000-7f8601000000 16.00 MiB 
+[progress] chunks=139/165 schedule_hits=0 unique_keys=0 elapsed=395.5s
+[dump] 140/165 7f8600fff000-7f8601600000 6.00 MiB 
+[progress] chunks=140/165 schedule_hits=0 unique_keys=0 elapsed=399.2s
+[dump] 141/165 7f876b05d000-7f876b15e000 1.00 MiB 
+[progress] chunks=141/165 schedule_hits=0 unique_keys=0 elapsed=401.1s
+[dump] 142/165 7f876b664000-7f876b669000 0.02 MiB 
+[progress] chunks=142/165 schedule_hits=0 unique_keys=0 elapsed=402.0s
+[dump] 143/165 7f876ce00000-7f876de00000 16.00 MiB 
+[progress] chunks=143/165 schedule_hits=0 unique_keys=0 elapsed=411.4s
+[dump] 144/165 7f876ddff000-7f876ee00000 16.00 MiB 
+[progress] chunks=144/165 schedule_hits=0 unique_keys=0 elapsed=417.9s
+[dump] 145/165 7f876edff000-7f876fe00000 16.00 MiB 
+[progress] chunks=145/165 schedule_hits=0 unique_keys=0 elapsed=423.3s
+[dump] 146/165 7f876fdff000-7f8770e00000 16.00 MiB 
+[progress] chunks=146/165 schedule_hits=0 unique_keys=0 elapsed=428.7s
+[dump] 147/165 7f8770dff000-7f8771e00000 16.00 MiB 
+[progress] chunks=147/165 schedule_hits=0 unique_keys=0 elapsed=434.4s
+[dump] 148/165 7f8771dff000-7f8772e00000 16.00 MiB 
+[progress] chunks=148/165 schedule_hits=0 unique_keys=0 elapsed=440.3s
+[dump] 149/165 7f8772dff000-7f8773800000 10.00 MiB 
+[progress] chunks=149/165 schedule_hits=0 unique_keys=0 elapsed=443.6s
+[dump] 150/165 7f8773800000-7f8774800000 16.00 MiB 
+[progress] chunks=150/165 schedule_hits=0 unique_keys=0 elapsed=448.2s
+[dump] 151/165 7f87747ff000-7f8775800000 16.00 MiB 
+[progress] chunks=151/165 schedule_hits=0 unique_keys=0 elapsed=453.7s
+[dump] 152/165 7f87757ff000-7f8776800000 16.00 MiB 
+[progress] chunks=152/165 schedule_hits=0 unique_keys=0 elapsed=459.3s
+[dump] 153/165 7f87767ff000-7f8777400000 12.00 MiB 
+[progress] chunks=153/165 schedule_hits=0 unique_keys=0 elapsed=463.3s
+[dump] 154/165 7f8782600000-7f8783600000 16.00 MiB 
+[progress] chunks=154/165 schedule_hits=0 unique_keys=0 elapsed=467.0s
+[dump] 155/165 7f87835ff000-7f8784600000 16.00 MiB 
+[progress] chunks=155/165 schedule_hits=0 unique_keys=0 elapsed=470.6s
+[dump] 156/165 7f87845ff000-7f8785600000 16.00 MiB 
+[progress] chunks=156/165 schedule_hits=0 unique_keys=0 elapsed=476.1s
+[dump] 157/165 7f87855ff000-7f8786600000 16.00 MiB 
+[progress] chunks=157/165 schedule_hits=0 unique_keys=0 elapsed=479.1s
+[dump] 158/165 7f87865ff000-7f8787600000 16.00 MiB 
+[progress] chunks=158/165 schedule_hits=0 unique_keys=0 elapsed=483.4s
+[dump] 159/165 7f87875ff000-7f8787c00000 6.00 MiB 
+[progress] chunks=159/165 schedule_hits=0 unique_keys=0 elapsed=484.8s
+[dump] 160/165 7f8787c00000-7f8788c00000 16.00 MiB 
+[progress] chunks=160/165 schedule_hits=0 unique_keys=0 elapsed=487.9s
+[dump] 161/165 7f8788bff000-7f8789c00000 16.00 MiB 
+[progress] chunks=161/165 schedule_hits=0 unique_keys=0 elapsed=491.0s
+[dump] 162/165 7f8789c00000-7f878ac00000 16.00 MiB 
+[progress] chunks=162/165 schedule_hits=0 unique_keys=0 elapsed=494.3s
+[dump] 163/165 7f878abff000-7f878bc00000 16.00 MiB 
+[progress] chunks=163/165 schedule_hits=0 unique_keys=0 elapsed=498.1s
+[dump] 164/165 7f878bbff000-7f878c200000 6.00 MiB 
+[progress] chunks=164/165 schedule_hits=0 unique_keys=0 elapsed=499.8s
+[dump] 165/165 7f878c2e8000-7f878c3ec000 1.02 MiB 
+[progress] chunks=165/165 schedule_hits=0 unique_keys=0 elapsed=500.4s
+[done] schedule_hits=0 unique_keys=0 saved=E:\HD\HaydayMod\memscan_expanded_full_2026-05-06_135426

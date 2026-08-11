@@ -8,17 +8,23 @@ This document records the current top-level organization for `D:\02_Projects\HD\
 
 - `_indexes`: generated inventory files. These may contain old absolute paths from earlier storage locations and should be treated as historical references.
 - `Account_backup`: active account-backup location referenced by `HD\cpp\src\bot\AccountFiles.cpp`; keep this at the root unless the code is updated.
-- `analysis_artifacts`: historical generated outputs, extracted payloads, memory scans, probe files, and scratch comparisons.
 - `docs`: maintained notes and architecture references.
 - `HD`: active project source.
-- `lsposed_hayday_promon_aes`: LSPosed source project; keep at the root for now.
-- `lsposed_hayday_promon_aes_signed`: signed APK output folder; keep next to the LSPosed source for install/debug convenience.
-- `magisk_memu_boot`: emulator/rooting boot images and scripts; keep at the root unless the workflow is retired.
-- `Reference_Assets`: visual/source reference assets such as PNG and FLA files.
+- `network_study`: consolidated network study / APK unpacking / RE material (see below).
 - `source_packages`: original upstream package inputs, such as APKM downloads.
 - `third_party`: dependency/vendor material.
 - `tools`: maintained helper scripts and tool inputs.
 - `venv_frida_16_5_6`: local Frida Python environment; keep at the root unless scripts and activation notes are updated.
+
+## Network Study (`network_study`)
+
+Added 2026-08-11: network analysis and APK-unpacking material consolidated under `network_study/`:
+
+- `analysis_artifacts`: historical generated outputs, extracted payloads, memory scans, probe files, and scratch comparisons.
+- `android`: LSPosed Promon-AES module (`lsposed_hayday_promon_aes`, `lsposed_hayday_promon_aes_signed`) and Magisk/MEmu boot material (`magisk_memu_boot`).
+- `Reference_Assets`: visual/source reference assets such as PNG and FLA files.
+- `docs`: network-analysis, Frida/AES worklog, SCTX patching, storage encryption, tutorial-skip, and decryption guides.
+- `tools`: helper scripts, including the `.nxrth` -> `.Ahjie` converter.
 
 `Frida.md` and `SESSION_HISTORY.md` intentionally remain at the root. They are the canonical worklog/handoff files for this HaydayMod investigation.
 

@@ -68,8 +68,8 @@ Legacy Python tools for AES key recovery, memory scanning, and storage analysis.
 ### AES key validation
 | Tool | Location | Notes |
 |------|----------|-------|
-| Key derivation | Documented in `docs/storage-encryption.md` | `SHA256("0HMDC=MI9726MM<AGE35")` |
-| Validation script | Stale reference; see storage-encryption.md | — |
+| Key derivation | Documented in `network_study/docs/storage-encryption.md` | `SHA256("0HMDC=MI9726MM<AGE35")` |
+| Validation script | Stale reference; see network_study/docs/storage-encryption.md | — |
 
 ### Run scripts
 | File | Purpose |
@@ -178,7 +178,7 @@ An Xposed/LSPosed module for hooking Hay Day's Promon Shield and AES crypto at r
 
 ---
 
-## 9. Visual Reference Assets (`Reference_Assets/`)
+## 9. Visual Reference Assets (`network_study/Reference_Assets/`)
 
 | File | Purpose |
 |------|---------|
@@ -205,9 +205,9 @@ Original upstream APKM and APK downloads, including the Hay Day 1.70.96 ARM64 AP
 
 ---
 
-## 12. Analysis Artifacts (`analysis_artifacts/`)
+## 12. Analysis Artifacts (`network_study/analysis_artifacts/`)
 
-Historical read-only data from the May 2026 reverse engineering investigation. See `analysis_artifacts/README.md`.
+Historical read-only data from the May 2026 reverse engineering investigation. See `network_study/analysis_artifacts/README.md`.
 
 | Subfolder | Contents |
 |-----------|----------|
@@ -229,12 +229,12 @@ Historical read-only data from the May 2026 reverse engineering investigation. S
 |------|---------|
 | `bot-architecture.md` | Bot design, account rotation, visual injection, crop detection |
 | `code-evaluation-framework.md` | Project Wheat audit rubric: surfaces, weights, checklists, severity |
-| `remaining-steps.md` | Tutorial-skip pipeline status (verified 2026-05-26) |
+| `remaining-steps.md` | Tutorial-skip pipeline status (verified 2026-05-26) — now in `network_study/docs/` |
 | `runtime-logging-and-performance.md` | Logging defaults, vision config, crop markers |
-| `sctx-xcoder-patching.md` | Visual SCTX patching with XCoder toolchain |
-| `storage-encryption.md` | `storage_new.xml` AES key derivation and decryption |
+| `sctx-xcoder-patching.md` | Visual SCTX patching with XCoder toolchain — now in `network_study/docs/` |
+| `storage-encryption.md` | `storage_new.xml` AES key derivation and decryption — now in `network_study/docs/` |
 | `storage-layout.md` | Top-level folder organization (last updated 2026-06-08) |
-| `system-cert-injection-and-network-analysis.md` | MITM proxy + cert injection approach |
+| `system-cert-injection-and-network-analysis.md` | MITM proxy + cert injection approach — now in `network_study/docs/` |
 | `ahjie-encryption.md` | `.Ahjie` file format (AES-256-GCM) |
 | `code-maps/TOOLS_MAP.md` | **This file** |
 | `code-maps/README.md` | Code-maps directory overview |
@@ -260,4 +260,4 @@ If you're looking for a specific tool, check these locations in order:
 5. **`lsposed_hayday_promon_aes/`** — LSPosed module source
 6. **`third_party/`** — Downloaded binaries and ZIPs
 7. **`HD/tools/`** — PowerShell watcher scripts (minimal)
-8. **`analysis_artifacts/`** — Historical RE outputs (read-only reference)
+8. **`network_study/analysis_artifacts/`** — Historical RE outputs (read-only reference)

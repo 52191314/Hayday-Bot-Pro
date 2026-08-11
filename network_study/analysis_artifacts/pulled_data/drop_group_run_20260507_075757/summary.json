@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "TXKNN1ArtjKBJc2ljiqU8g==": 1,
+    "f511juiL1/Tp/k/tEaLdow==": 1
+  },
+  "failed_samples": 0,
+  "generated_utc": "2026-05-07T00:58:40.004900+00:00",
+  "successful_samples": 2,
+  "total_samples_requested": 2,
+  "unique_drop_group_values": 2
+}

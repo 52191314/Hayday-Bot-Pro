@@ -1,0 +1,6 @@
+index,timestamp_utc,status,drop_group_value,mirror_value,mirror_matches,entry_count,error
+1,2026-05-07T00:24:53.770890+00:00,ok,0DyYoY9bFLlMulLs4DluIw==,0DyYoY9bFLlMulLs4DluIw==,True,14,
+2,2026-05-07T00:25:27.860529+00:00,ok,ho0laYGTlc0c8b6gkwCuUA==,ho0laYGTlc0c8b6gkwCuUA==,True,14,
+3,2026-05-07T00:26:00.533605+00:00,ok,ZPGDNIgLEAT3TH4JpNj5yA==,ZPGDNIgLEAT3TH4JpNj5yA==,True,14,
+4,2026-05-07T00:26:19.325189+00:00,ok,UjS3MX/EFs0qVATFMn2gOw==,UjS3MX/EFs0qVATFMn2gOw==,True,14,
+5,2026-05-07T00:26:39.731573+00:00,ok,TXKNN1ArtjKBJc2ljiqU8g==,TXKNN1ArtjKBJc2ljiqU8g==,True,14,

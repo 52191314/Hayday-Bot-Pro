@@ -1,0 +1,3 @@
+index,timestamp_utc,status,drop_group_value,mirror_value,mirror_matches,entry_count,error
+1,2026-05-07T00:57:58.076375+00:00,ok,f511juiL1/Tp/k/tEaLdow==,f511juiL1/Tp/k/tEaLdow==,True,14,
+2,2026-05-07T00:58:15.915658+00:00,ok,TXKNN1ArtjKBJc2ljiqU8g==,TXKNN1ArtjKBJc2ljiqU8g==,True,14,

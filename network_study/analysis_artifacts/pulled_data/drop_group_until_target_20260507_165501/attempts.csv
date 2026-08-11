@@ -1,0 +1,251 @@
+attempt,timestamp_utc,status,value,mirror,mirror_match,entries,is_new,known_unique_after,error
+1,2026-05-07T09:55:01.008758+00:00,ok,JyQYP8z7U7/pjnSOGOPb2A==,JyQYP8z7U7/pjnSOGOPb2A==,True,14,False,26,
+2,2026-05-07T09:55:36.392289+00:00,ok,iDAgilwxSHVWvIIT50RGFw==,iDAgilwxSHVWvIIT50RGFw==,True,14,False,26,
+3,2026-05-07T09:55:50.805944+00:00,error,,,False,0,False,26,timeout waiting token (drop-group key missing)
+4,2026-05-07T09:56:33.615233+00:00,ok,TXKNN1ArtjKBJc2ljiqU8g==,TXKNN1ArtjKBJc2ljiqU8g==,True,14,False,26,
+5,2026-05-07T09:57:07.070775+00:00,ok,AQGSk0QIJwUE/5cDG9PuNQ==,AQGSk0QIJwUE/5cDG9PuNQ==,True,14,False,26,
+6,2026-05-07T09:57:27.425791+00:00,ok,U7LGjFbjcjqnLLaECHNnYg==,U7LGjFbjcjqnLLaECHNnYg==,True,14,False,26,
+7,2026-05-07T09:57:45.493203+00:00,ok,U0T54PrutCEs/ZcLH4JaNw==,U0T54PrutCEs/ZcLH4JaNw==,True,14,False,26,
+8,2026-05-07T09:58:05.580228+00:00,ok,2M5AGA8P7Bi43GVxol7xJQ==,2M5AGA8P7Bi43GVxol7xJQ==,True,14,False,26,
+9,2026-05-07T09:58:26.075054+00:00,ok,UjS3MX/EFs0qVATFMn2gOw==,UjS3MX/EFs0qVATFMn2gOw==,True,14,False,26,
+10,2026-05-07T09:58:43.784665+00:00,ok,TXKNN1ArtjKBJc2ljiqU8g==,TXKNN1ArtjKBJc2ljiqU8g==,True,14,False,26,
+11,2026-05-07T09:59:01.566147+00:00,ok,K9t6nqOjkfMlMXxpMk1RkA==,K9t6nqOjkfMlMXxpMk1RkA==,True,14,False,26,
+12,2026-05-07T09:59:19.618392+00:00,ok,ZPGDNIgLEAT3TH4JpNj5yA==,ZPGDNIgLEAT3TH4JpNj5yA==,True,14,False,26,
+13,2026-05-07T09:59:52.380695+00:00,error,,,False,0,False,26,"timeout waiting token (Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'exec-out', 'su', '-c', 'cat /data/data/com.supercell.hayday/shared_prefs/storage_new.xml']' timed out after 20.0 seconds)"
+14,2026-05-07T10:00:46.340088+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+15,2026-05-07T10:01:01.359165+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+16,2026-05-07T10:01:16.377652+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+17,2026-05-07T10:01:31.408774+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+18,2026-05-07T10:01:46.423758+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+19,2026-05-07T10:02:01.439443+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+20,2026-05-07T10:02:16.473668+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+21,2026-05-07T10:02:31.489828+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+22,2026-05-07T10:02:46.518398+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+23,2026-05-07T10:03:01.539288+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+24,2026-05-07T10:03:16.547566+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+25,2026-05-07T10:03:31.573589+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+26,2026-05-07T10:03:46.605384+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+27,2026-05-07T10:04:01.624350+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+28,2026-05-07T10:04:16.656764+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+29,2026-05-07T10:04:31.670599+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+30,2026-05-07T10:04:46.692560+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+31,2026-05-07T10:05:01.712155+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+32,2026-05-07T10:05:16.728462+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+33,2026-05-07T10:05:31.743022+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+34,2026-05-07T10:05:46.757856+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+35,2026-05-07T10:06:01.776156+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+36,2026-05-07T10:06:16.793333+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+37,2026-05-07T10:06:31.822072+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+38,2026-05-07T10:06:46.835061+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+39,2026-05-07T10:07:01.857321+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+40,2026-05-07T10:07:16.875847+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+41,2026-05-07T10:07:31.893559+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+42,2026-05-07T10:07:46.912320+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+43,2026-05-07T10:08:01.939925+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+44,2026-05-07T10:08:16.956573+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+45,2026-05-07T10:08:31.975285+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+46,2026-05-07T10:08:46.997860+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+47,2026-05-07T10:09:02.019385+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+48,2026-05-07T10:09:17.045748+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+49,2026-05-07T10:09:32.071363+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+50,2026-05-07T10:09:47.096080+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+51,2026-05-07T10:10:02.121682+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+52,2026-05-07T10:10:17.141834+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+53,2026-05-07T10:10:32.170947+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+54,2026-05-07T10:10:47.185848+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+55,2026-05-07T10:11:02.224545+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+56,2026-05-07T10:11:17.246250+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+57,2026-05-07T10:11:32.255310+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+58,2026-05-07T10:11:47.277367+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+59,2026-05-07T10:12:02.317106+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+60,2026-05-07T10:12:17.480000+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+61,2026-05-07T10:12:32.594460+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+62,2026-05-07T10:12:47.610847+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+63,2026-05-07T10:13:02.627030+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+64,2026-05-07T10:13:17.639190+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+65,2026-05-07T10:13:32.662827+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+66,2026-05-07T10:13:47.681006+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+67,2026-05-07T10:14:02.698715+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+68,2026-05-07T10:14:17.717871+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+69,2026-05-07T10:14:32.734101+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+70,2026-05-07T10:14:47.748411+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+71,2026-05-07T10:15:02.764830+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+72,2026-05-07T10:15:17.792124+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+73,2026-05-07T10:15:32.818837+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+74,2026-05-07T10:15:47.835939+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+75,2026-05-07T10:16:02.844080+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+76,2026-05-07T10:16:17.865295+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+77,2026-05-07T10:16:32.881271+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+78,2026-05-07T10:16:47.899788+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+79,2026-05-07T10:17:02.918225+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+80,2026-05-07T10:17:17.927047+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+81,2026-05-07T10:17:32.940812+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+82,2026-05-07T10:17:47.957643+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+83,2026-05-07T10:18:02.969341+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+84,2026-05-07T10:18:17.996268+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+85,2026-05-07T10:18:32.992461+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+86,2026-05-07T10:18:48.007730+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+87,2026-05-07T10:19:03.033020+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+88,2026-05-07T10:19:18.042301+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+89,2026-05-07T10:19:33.063290+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+90,2026-05-07T10:19:48.080205+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+91,2026-05-07T10:20:03.096200+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+92,2026-05-07T10:20:18.107045+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+93,2026-05-07T10:20:33.120497+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+94,2026-05-07T10:20:48.133318+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+95,2026-05-07T10:21:03.145219+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+96,2026-05-07T10:21:18.161724+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+97,2026-05-07T10:21:33.174822+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+98,2026-05-07T10:21:48.192686+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+99,2026-05-07T10:22:03.214369+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+100,2026-05-07T10:22:18.234336+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+101,2026-05-07T10:22:33.255131+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+102,2026-05-07T10:22:48.266708+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+103,2026-05-07T10:23:03.289121+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+104,2026-05-07T10:23:18.311224+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+105,2026-05-07T10:23:33.318879+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+106,2026-05-07T10:23:48.345949+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+107,2026-05-07T10:24:03.380809+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+108,2026-05-07T10:24:18.382426+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+109,2026-05-07T10:24:33.396067+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+110,2026-05-07T10:24:48.407727+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+111,2026-05-07T10:25:03.423901+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+112,2026-05-07T10:25:18.506086+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+113,2026-05-07T10:25:33.545650+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+114,2026-05-07T10:25:48.584146+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+115,2026-05-07T10:26:03.602217+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+116,2026-05-07T10:26:18.619222+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+117,2026-05-07T10:26:33.638128+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+118,2026-05-07T10:26:48.662037+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+119,2026-05-07T10:27:03.677781+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+120,2026-05-07T10:27:18.721073+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+121,2026-05-07T10:27:33.738169+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+122,2026-05-07T10:27:48.767017+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+123,2026-05-07T10:28:03.788644+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+124,2026-05-07T10:28:18.798521+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+125,2026-05-07T10:28:33.824875+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+126,2026-05-07T10:28:48.856128+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+127,2026-05-07T10:29:03.857416+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+128,2026-05-07T10:29:18.890871+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+129,2026-05-07T10:29:33.924325+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+130,2026-05-07T10:29:48.956769+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+131,2026-05-07T10:30:03.975501+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+132,2026-05-07T10:30:18.988971+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+133,2026-05-07T10:30:34.008642+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+134,2026-05-07T10:30:49.029847+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+135,2026-05-07T10:31:04.040272+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+136,2026-05-07T10:31:19.060002+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+137,2026-05-07T10:31:34.063767+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+138,2026-05-07T10:31:49.076752+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+139,2026-05-07T10:32:04.095339+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+140,2026-05-07T10:32:19.113551+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+141,2026-05-07T10:32:34.133833+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+142,2026-05-07T10:32:49.144036+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+143,2026-05-07T10:33:04.153110+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+144,2026-05-07T10:33:19.161331+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+145,2026-05-07T10:33:34.170762+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+146,2026-05-07T10:33:49.189123+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+147,2026-05-07T10:34:04.208958+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+148,2026-05-07T10:34:19.222511+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+149,2026-05-07T10:34:34.235691+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+150,2026-05-07T10:34:49.247801+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+151,2026-05-07T10:35:04.272994+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+152,2026-05-07T10:35:19.289890+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+153,2026-05-07T10:35:34.302818+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+154,2026-05-07T10:35:49.317570+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+155,2026-05-07T10:36:04.336982+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+156,2026-05-07T10:36:19.333657+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+157,2026-05-07T10:36:34.351836+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+158,2026-05-07T10:36:49.355146+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+159,2026-05-07T10:37:04.364165+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+160,2026-05-07T10:37:19.375778+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+161,2026-05-07T10:37:34.400764+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+162,2026-05-07T10:37:49.414219+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+163,2026-05-07T10:38:04.423346+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+164,2026-05-07T10:38:19.489185+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+165,2026-05-07T10:38:34.516441+00:00,error,,,False,0,False,26,"Command '['C:\\Program Files\\Microvirt\\MEmu\\adb.exe', '-s', '127.0.0.1:21503', 'shell', 'am', 'force-stop', 'com.supercell.hayday']' timed out after 15.0 seconds"
+166,2026-05-07T10:38:49.542784+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+167,2026-05-07T10:38:55.777761+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+168,2026-05-07T10:38:55.958113+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+169,2026-05-07T10:38:56.053185+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+170,2026-05-07T10:38:56.161300+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+171,2026-05-07T10:38:56.238884+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+172,2026-05-07T10:38:56.328467+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+173,2026-05-07T10:38:56.479055+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+174,2026-05-07T10:38:56.570145+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+175,2026-05-07T10:38:56.642800+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+176,2026-05-07T10:38:56.710025+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+177,2026-05-07T10:38:56.771583+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+178,2026-05-07T10:38:56.826835+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+179,2026-05-07T10:38:56.891513+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+180,2026-05-07T10:38:56.947496+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+181,2026-05-07T10:38:56.998879+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+182,2026-05-07T10:38:57.047049+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+183,2026-05-07T10:38:57.118201+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+184,2026-05-07T10:38:57.200334+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+185,2026-05-07T10:38:57.275905+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+186,2026-05-07T10:38:57.353971+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+187,2026-05-07T10:38:57.429020+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+188,2026-05-07T10:38:57.504030+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+189,2026-05-07T10:38:57.577202+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+190,2026-05-07T10:38:57.659763+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+191,2026-05-07T10:38:57.751413+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+192,2026-05-07T10:38:57.847498+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+193,2026-05-07T10:38:57.924133+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+194,2026-05-07T10:38:57.988142+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+195,2026-05-07T10:38:58.052721+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+196,2026-05-07T10:38:58.135986+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+197,2026-05-07T10:38:58.202668+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+198,2026-05-07T10:38:58.270782+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+199,2026-05-07T10:38:58.341945+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+200,2026-05-07T10:38:58.412467+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+201,2026-05-07T10:38:58.483713+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+202,2026-05-07T10:38:58.546764+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+203,2026-05-07T10:38:58.604308+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+204,2026-05-07T10:38:58.693308+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+205,2026-05-07T10:38:58.805720+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+206,2026-05-07T10:38:58.883413+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+207,2026-05-07T10:38:58.957873+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+208,2026-05-07T10:38:59.023444+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+209,2026-05-07T10:38:59.087078+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+210,2026-05-07T10:38:59.152647+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+211,2026-05-07T10:38:59.225734+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+212,2026-05-07T10:38:59.293302+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+213,2026-05-07T10:38:59.368791+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+214,2026-05-07T10:38:59.451185+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+215,2026-05-07T10:38:59.523794+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+216,2026-05-07T10:38:59.591847+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+217,2026-05-07T10:38:59.659902+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+218,2026-05-07T10:38:59.730440+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+219,2026-05-07T10:38:59.801987+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+220,2026-05-07T10:38:59.868508+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+221,2026-05-07T10:38:59.954107+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+222,2026-05-07T10:39:00.037333+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+223,2026-05-07T10:39:00.111424+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+224,2026-05-07T10:39:00.181477+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+225,2026-05-07T10:39:00.245518+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+226,2026-05-07T10:39:00.317094+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+227,2026-05-07T10:39:00.394633+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+228,2026-05-07T10:39:00.463156+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+229,2026-05-07T10:39:00.537675+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+230,2026-05-07T10:39:00.615193+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+231,2026-05-07T10:39:00.686890+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+232,2026-05-07T10:39:00.757943+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+233,2026-05-07T10:39:00.828009+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+234,2026-05-07T10:39:00.910544+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+235,2026-05-07T10:39:01.019654+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+236,2026-05-07T10:39:01.117183+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+237,2026-05-07T10:39:01.216277+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+238,2026-05-07T10:39:01.301866+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+239,2026-05-07T10:39:01.382438+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+240,2026-05-07T10:39:01.465539+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+241,2026-05-07T10:39:01.551079+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+242,2026-05-07T10:39:01.634237+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+243,2026-05-07T10:39:01.716313+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+244,2026-05-07T10:39:01.789356+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+245,2026-05-07T10:39:01.864885+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+246,2026-05-07T10:39:01.966494+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+247,2026-05-07T10:39:02.047083+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+248,2026-05-07T10:39:02.132621+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+249,2026-05-07T10:39:02.231220+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline
+250,2026-05-07T10:39:02.331318+00:00,error,,,False,0,False,26,pm clear failed: adb.exe: device offline

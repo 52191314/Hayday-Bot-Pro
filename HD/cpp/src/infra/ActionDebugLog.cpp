@@ -13,7 +13,7 @@
 #include <unordered_map>
 #include <windows.h>
 
-bool g_EnableDebugActionLog = false;
+bool g_EnableDebugActionLog = true;
 static std::mutex g_DebugActionLogMutex;
 static std::string g_DebugActionLogPath;
 static constexpr unsigned long long kMaxDebugActionLogBytes = 4ull * 1024ull * 1024ull;

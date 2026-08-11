@@ -19,6 +19,10 @@ if !ERRORLEVEL! NEQ 0 (
 :: Check for compiled executable in HD\x64\Release\premium.exe
 if exist "HD\x64\Release\premium.exe" (
     echo [OK] Compiled binary found: HD\x64\Release\premium.exe
+    echo Copying runtime dependencies if needed...
+    if not exist "HD\x64\Release\injecthacks" xcopy /Y /S /I "runtime\injecthacks" "HD\x64\Release\injecthacks" >nul
+    if not exist "HD\x64\Release\templates" xcopy /Y /S /I "runtime\templates" "HD\x64\Release\templates" >nul
+    if not exist "HD\x64\Release\tessdata" xcopy /Y /S /I "runtime\tessdata" "HD\x64\Release\tessdata" >nul
     echo.
     echo Launching Hayday-Bot-Pro GUI...
     start "" "HD\x64\Release\premium.exe"
@@ -28,6 +32,10 @@ if exist "HD\x64\Release\premium.exe" (
 :: Check for compiled executable in x64\Release\premium.exe
 if exist "x64\Release\premium.exe" (
     echo [OK] Compiled binary found: x64\Release\premium.exe
+    echo Copying runtime dependencies if needed...
+    if not exist "x64\Release\injecthacks" xcopy /Y /S /I "runtime\injecthacks" "x64\Release\injecthacks" >nul
+    if not exist "x64\Release\templates" xcopy /Y /S /I "runtime\templates" "x64\Release\templates" >nul
+    if not exist "x64\Release\tessdata" xcopy /Y /S /I "runtime\tessdata" "x64\Release\tessdata" >nul
     echo.
     echo Launching Hayday-Bot-Pro GUI...
     start "" "x64\Release\premium.exe"
@@ -46,7 +54,11 @@ if defined MSBUILD (
     echo Building HD/Premium bot.sln Release x64...
     "!MSBUILD!" "HD\Premium bot.sln" /p:Configuration=Release /p:Platform=x64
     if !ERRORLEVEL! EQU 0 (
-        echo [OK] Build succeeded! Launching bot...
+        echo [OK] Build succeeded! Copying runtime dependencies...
+        xcopy /Y /S /I "runtime\injecthacks" "HD\x64\Release\injecthacks" >nul
+        xcopy /Y /S /I "runtime\templates" "HD\x64\Release\templates" >nul
+        xcopy /Y /S /I "runtime\tessdata" "HD\x64\Release\tessdata" >nul
+        echo [OK] Dependencies copied. Launching bot...
         start "" "HD\x64\Release\premium.exe"
         exit /b 0
     ) else (

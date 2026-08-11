@@ -61,6 +61,8 @@
     <ClCompile Include="..\rpc_connection.cpp" />
     <ClCompile Include="..\serialization.cpp" />
     <ClCompile Include="..\tesseract_ocr.cpp" />
+    <ClCompile Include="..\cpp\src\infra\AhjieCrypto.cpp" />
+    <ClCompile Include="..\cpp\src\infra\ActionDebugLog.cpp" />
     <ClCompile Include="imgui\backends\imgui_impl_glfw.cpp" />
     <ClCompile Include="imgui\backends\imgui_impl_opengl3.cpp" />
     <ClCompile Include="imgui\imgui.cpp" />

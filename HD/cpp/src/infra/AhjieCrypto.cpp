@@ -31,8 +31,15 @@ constexpr size_t kNonceSize = 12;
 constexpr size_t kTagSize = 16;
 constexpr size_t kKeySize = 32;
 
+constexpr unsigned char kYaJingMagic[] = { 'Y', 'a', 'J', 'i', 'n', 'g' };
+constexpr size_t kYaJingMagicSize = sizeof(kYaJingMagic);
+constexpr size_t kYaJingHeaderSize = kYaJingMagicSize + 2;
+
 const unsigned char kAssetKeySeed[] =
     "HaydayMod.Ahjie.asset-payloads.v1.NXRTH_NATURE_KEY.replacement";
+
+const unsigned char kYaJingAssetKeySeed[] =
+    "HaydayMod.YaJing.asset-payloads.v1.NXRTH_NATURE_KEY.replacement";
 
 struct BCryptAlgHandle {
     BCRYPT_ALG_HANDLE value = nullptr;
@@ -248,6 +255,88 @@ std::array<unsigned char, kHeaderSize> HeaderFor(Purpose purpose) {
     return header;
 }
 
+bool IsYaJingBytes(const std::string& data) {
+    return data.size() >= kYaJingHeaderSize
+        && memcmp(data.data(), kYaJingMagic, kYaJingMagicSize) == 0
+        && static_cast<unsigned char>(data[kYaJingMagicSize]) == kVersion;
+}
+
+bool DecryptYaJingBytes(const std::string& encrypted, Purpose expectedPurpose, std::string& plaintext, std::string& error) {
+    if (!IsYaJingBytes(encrypted) || encrypted.size() < kYaJingHeaderSize + kNonceSize + kTagSize) {
+        error = "Not a YaJing payload";
+        return false;
+    }
+
+    std::array<unsigned char, kKeySize> key{};
+    if (expectedPurpose == Purpose::Asset) {
+        if (!HashSha256(kYaJingAssetKeySeed, sizeof(kYaJingAssetKeySeed) - 1, key, error)) return false;
+    } else {
+        if (!LoadOrCreateAccountKey(key, error)) return false;
+    }
+
+    BCryptAlgHandle alg;
+    BCryptKeyHandle keyHandle;
+    std::vector<unsigned char> keyObject;
+    if (!OpenAesGcm(key, alg, keyHandle, keyObject, error)) return false;
+
+    const unsigned char* header = reinterpret_cast<const unsigned char*>(encrypted.data());
+    const unsigned char* nonce = header + kYaJingHeaderSize;
+    const unsigned char* tag = nonce + kNonceSize;
+    const unsigned char* ciphertext = tag + kTagSize;
+    const size_t ciphertextSize = encrypted.size() - kYaJingHeaderSize - kNonceSize - kTagSize;
+    std::vector<unsigned char> output(ciphertextSize);
+
+    BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO authInfo;
+    BCRYPT_INIT_AUTH_MODE_INFO(authInfo);
+    authInfo.pbNonce = const_cast<PUCHAR>(nonce);
+    authInfo.cbNonce = static_cast<ULONG>(kNonceSize);
+    authInfo.pbAuthData = const_cast<PUCHAR>(header);
+    authInfo.cbAuthData = static_cast<ULONG>(kYaJingHeaderSize);
+    authInfo.pbTag = const_cast<PUCHAR>(tag);
+    authInfo.cbTag = static_cast<ULONG>(kTagSize);
+
+    ULONG written = 0;
+    NTSTATUS status = BCryptDecrypt(
+        keyHandle.value,
+        const_cast<PUCHAR>(ciphertext),
+        static_cast<ULONG>(ciphertextSize),
+        &authInfo,
+        nullptr,
+        0,
+        output.empty() ? nullptr : output.data(),
+        static_cast<ULONG>(output.size()),
+        &written,
+        0);
+    if (status < 0) {
+        error = StatusError("BCryptDecrypt (YaJing)", status);
+        return false;
+    }
+
+    plaintext.assign(reinterpret_cast<const char*>(output.data()), written);
+    return true;
+}
+
+bool DecryptNxrthXorBytes(const std::string& encrypted, const std::string& key, std::string& plaintext) {
+    if (encrypted.empty() || key.empty()) return false;
+    std::string cleanHex = encrypted;
+    if (cleanHex.length() > 32) {
+        cleanHex = cleanHex.substr(16, cleanHex.length() - 32);
+    }
+
+    if (cleanHex.length() % 2 != 0) return false;
+    plaintext.clear();
+    plaintext.reserve(cleanHex.length() / 2);
+    for (size_t i = 0; i < cleanHex.length(); i += 2) {
+        char* endPtr = nullptr;
+        std::string byteString = cleanHex.substr(i, 2);
+        long val = strtol(byteString.c_str(), &endPtr, 16);
+        if (endPtr == byteString.c_str()) return false;
+        char byte = static_cast<char>(val);
+        plaintext.push_back(byte ^ key[(i / 2) % key.length()]);
+    }
+    return !plaintext.empty();
+}
+
 } // namespace
 
 bool IsAhjieBytes(const std::string& data) {
@@ -306,59 +395,73 @@ bool EncryptBytes(const std::string& plaintext, Purpose purpose, std::string& en
 }
 
 bool DecryptBytes(const std::string& encrypted, Purpose expectedPurpose, std::string& plaintext, std::string& error) {
-    if (encrypted.size() < kHeaderSize + kNonceSize + kTagSize || !IsAhjieBytes(encrypted)) {
-        error = "Not an Ahjie payload";
-        return false;
+    if (IsAhjieBytes(encrypted)) {
+        if (encrypted.size() < kHeaderSize + kNonceSize + kTagSize) {
+            error = "Truncated Ahjie payload";
+            return false;
+        }
+        const unsigned char purposeByte = static_cast<unsigned char>(encrypted[kMagicSize + 1]);
+        if (purposeByte != static_cast<unsigned char>(expectedPurpose)) {
+            error = "Ahjie purpose mismatch";
+            return false;
+        }
+
+        std::array<unsigned char, kKeySize> key{};
+        if (!KeyForPurpose(expectedPurpose, key, error)) return false;
+
+        BCryptAlgHandle alg;
+        BCryptKeyHandle keyHandle;
+        std::vector<unsigned char> keyObject;
+        if (!OpenAesGcm(key, alg, keyHandle, keyObject, error)) return false;
+
+        const unsigned char* header = reinterpret_cast<const unsigned char*>(encrypted.data());
+        const unsigned char* nonce = header + kHeaderSize;
+        const unsigned char* tag = nonce + kNonceSize;
+        const unsigned char* ciphertext = tag + kTagSize;
+        const size_t ciphertextSize = encrypted.size() - kHeaderSize - kNonceSize - kTagSize;
+        std::vector<unsigned char> output(ciphertextSize);
+
+        BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO authInfo;
+        BCRYPT_INIT_AUTH_MODE_INFO(authInfo);
+        authInfo.pbNonce = const_cast<PUCHAR>(nonce);
+        authInfo.cbNonce = static_cast<ULONG>(kNonceSize);
+        authInfo.pbAuthData = const_cast<PUCHAR>(header);
+        authInfo.cbAuthData = static_cast<ULONG>(kHeaderSize);
+        authInfo.pbTag = const_cast<PUCHAR>(tag);
+        authInfo.cbTag = static_cast<ULONG>(kTagSize);
+
+        ULONG written = 0;
+        NTSTATUS status = BCryptDecrypt(
+            keyHandle.value,
+            const_cast<PUCHAR>(ciphertext),
+            static_cast<ULONG>(ciphertextSize),
+            &authInfo,
+            nullptr,
+            0,
+            output.empty() ? nullptr : output.data(),
+            static_cast<ULONG>(output.size()),
+            &written,
+            0);
+        if (status >= 0) {
+            plaintext.assign(reinterpret_cast<const char*>(output.data()), written);
+            return true;
+        }
     }
-    const unsigned char purposeByte = static_cast<unsigned char>(encrypted[kMagicSize + 1]);
-    if (purposeByte != static_cast<unsigned char>(expectedPurpose)) {
-        error = "Ahjie purpose mismatch";
-        return false;
+
+    // Fallback 1: Legacy YaJing format
+    std::string yjError;
+    if (IsYaJingBytes(encrypted) && DecryptYaJingBytes(encrypted, expectedPurpose, plaintext, yjError)) {
+        return true;
     }
 
-    std::array<unsigned char, kKeySize> key{};
-    if (!KeyForPurpose(expectedPurpose, key, error)) return false;
-
-    BCryptAlgHandle alg;
-    BCryptKeyHandle keyHandle;
-    std::vector<unsigned char> keyObject;
-    if (!OpenAesGcm(key, alg, keyHandle, keyObject, error)) return false;
-
-    const unsigned char* header = reinterpret_cast<const unsigned char*>(encrypted.data());
-    const unsigned char* nonce = header + kHeaderSize;
-    const unsigned char* tag = nonce + kNonceSize;
-    const unsigned char* ciphertext = tag + kTagSize;
-    const size_t ciphertextSize = encrypted.size() - kHeaderSize - kNonceSize - kTagSize;
-    std::vector<unsigned char> output(ciphertextSize);
-
-    BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO authInfo;
-    BCRYPT_INIT_AUTH_MODE_INFO(authInfo);
-    authInfo.pbNonce = const_cast<PUCHAR>(nonce);
-    authInfo.cbNonce = static_cast<ULONG>(kNonceSize);
-    authInfo.pbAuthData = const_cast<PUCHAR>(header);
-    authInfo.cbAuthData = static_cast<ULONG>(kHeaderSize);
-    authInfo.pbTag = const_cast<PUCHAR>(tag);
-    authInfo.cbTag = static_cast<ULONG>(kTagSize);
-
-    ULONG written = 0;
-    NTSTATUS status = BCryptDecrypt(
-        keyHandle.value,
-        const_cast<PUCHAR>(ciphertext),
-        static_cast<ULONG>(ciphertextSize),
-        &authInfo,
-        nullptr,
-        0,
-        output.empty() ? nullptr : output.data(),
-        static_cast<ULONG>(output.size()),
-        &written,
-        0);
-    if (status < 0) {
-        error = StatusError("BCryptDecrypt", status);
-        return false;
+    // Fallback 2: Legacy NXRTH XOR format
+    std::string xorKey = (expectedPurpose == Purpose::Asset) ? "NXRTH_NATURE_KEY" : "NXRTH_LOCAL_ACCOUNT_KEY";
+    if (DecryptNxrthXorBytes(encrypted, xorKey, plaintext)) {
+        return true;
     }
 
-    plaintext.assign(reinterpret_cast<const char*>(output.data()), written);
-    return true;
+    error = "Not an Ahjie payload and legacy decryption failed";
+    return false;
 }
 
 bool EncryptFileFromBytes(const std::string& plaintext, const std::string& outputPath, Purpose purpose, std::string& error) {

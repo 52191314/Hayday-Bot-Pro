@@ -454,7 +454,7 @@ float GetSaleProductThresholdForCrop(int cropMode) {
 MatchResult FindShopIconPreferCache(const cv::Mat& screen, AccountSlot& account) {
     MatchResult shopRes{ false, 0, 0, 0.0 };
     auto rejectHudMatch = [&]() {
-        if (shopRes.found && IsTopLeftHudPoint(screen, shopRes.x, shopRes.y)) {
+        if (shopRes.found && (IsTopLeftHudPoint(screen, shopRes.x, shopRes.y) || shopRes.y > screen.rows - 90)) {
             shopRes = MatchResult{ false, 0, 0, 0.0 };
             account.cachedShopX = -1;
             account.cachedShopY = -1;

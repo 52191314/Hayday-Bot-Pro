@@ -108,3 +108,7 @@ cow/
 *.apk
 *.idsig
 
+# Temporary analysis screenshots and VM test boots
+network_study/android/*.png
+network_study/android/magisk_memu_boot/
+

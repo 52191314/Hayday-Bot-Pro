@@ -335,7 +335,14 @@ static bool DismissUnknownOverlay(int instanceId, const char* reason) {
 }
 
 static bool IsSiloFullPopupVisible(const cv::Mat& screen, MatchResult* outPopup = nullptr) {
-    MatchResult popup = FindImage(screen, silo_full_templatePath, 0.75f, false, 1.0f, false);
+    if (screen.empty()) return false;
+    MatchResult popup = FindImage(screen, silo_full_templatePath, 0.70f, false, 1.0f, false);
+    if (!popup.found) {
+        popup = FindImage(screen, "templates\\silo_full_banner.png", 0.70f, false, 1.0f, false);
+    }
+    if (!popup.found) {
+        popup = FindImage(screen, silo_full_cross_templatePath, std::max(0.65f, g_Thresholds.siloFullCrossThreshold), false, 1.0f, false);
+    }
     if (outPopup) *outPopup = popup;
     return popup.found;
 }
@@ -505,11 +512,25 @@ static float GetSaleProductThresholdForCrop(int cropMode) {
 
 static MatchResult FindShopIconPreferCache(const cv::Mat& screen, AccountSlot& account) {
     MatchResult shopRes{ false, 0, 0, 0.0 };
+    auto isInvalidShopPoint = [&](int x, int y) {
+        if (x < 120 && y < 100) return true; // Top-left HUD (Level star / coins)
+        if (y > screen.rows - 90) return true; // Bottom HUD (Buttons / tools)
+        return false;
+    };
+
     if (account.cachedShopX >= 0 && account.cachedShopY >= 0) {
         shopRes = FindTemplateNearCachedPoint(screen, account.cachedShopX, account.cachedShopY, 90, 90, shop_templatePath, g_Thresholds.shopThreshold);
+        if (shopRes.found && isInvalidShopPoint(shopRes.x, shopRes.y)) {
+            shopRes = MatchResult{ false, 0, 0, 0.0 };
+            account.cachedShopX = -1;
+            account.cachedShopY = -1;
+        }
     }
     if (!shopRes.found) {
         shopRes = FindImage(screen, shop_templatePath, g_Thresholds.shopThreshold);
+        if (shopRes.found && isInvalidShopPoint(shopRes.x, shopRes.y)) {
+            shopRes = MatchResult{ false, 0, 0, 0.0 };
+        }
     }
     if (shopRes.found) {
         account.cachedShopX = shopRes.x;
@@ -2716,9 +2737,6 @@ bool AutoDetectTouchDevice(int instanceId) {
 void ExecuteDenseGridGesture(int instanceId, int startX, int startY, const std::vector<MatchResult>& fields) {
     if (fields.empty()) return;
 
-    std::string gestureDetail = "Start=(" + std::to_string(startX) + "," + std::to_string(startY) + "), TargetFields=" + std::to_string(fields.size());
-    AppendActionDebugLog(instanceId, "SWIPE_GRID", "MinitouchSweep", gestureDetail);
-
     AddLog(instanceId, "[INFO] Executing Sweep...", ImVec4(0.8f, 0.4f, 1.0f, 1.0f));
 
     // 1. FIND FIELD'S BORDER SO THE BOT CAN DRAG IT TO THE CORNER OF THE FIELDS.
@@ -2730,14 +2748,13 @@ void ExecuteDenseGridGesture(int instanceId, int startX, int startY, const std::
         if (f.y > maxY) maxY = f.y;
     }
 
-
     int marginX = 80;
     int marginY = 80;
 
-    int targetMinX = std::max(0, minX - marginX);
-    int targetMaxX = std::min(1280, maxX + marginX);
-    int targetMinY = std::max(0, minY - marginY);
-    int targetMaxY = std::min(720, maxY + marginY);
+    int targetMinX = (std::max)(0, minX - marginX);
+    int targetMaxX = (std::min)(640, maxX + marginX);
+    int targetMinY = (std::max)(0, minY - marginY);
+    int targetMaxY = (std::min)(480, maxY + marginY);
 
     WSADATA wsaData;
     if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0) return;
@@ -2780,10 +2797,10 @@ void ExecuteDenseGridGesture(int instanceId, int startX, int startY, const std::
             auto interpolate = [&](int x0, int y0, int x1, int y1, int tX0, int tY0, int tX1, int tY1) {
                 float dist0 = std::hypot(tX0 - x0, tY0 - y0);
                 float dist1 = std::hypot(tX1 - x1, tY1 - y1);
-                float maxDist = std::max(dist0, dist1);
+                float maxDist = (std::max)(dist0, dist1);
 
                 // THE LESSER THE SPEED, THE BETTER FOR THE BOT TO MISS EMPTY FIELDS.
-                int steps = std::max(20, (int)(maxDist / 5.0f));
+                int steps = (std::max)(20, (int)(maxDist / 5.0f));
 
                 for (int i = 1; i <= steps; ++i) {
                     float t = (float)i / steps;
@@ -2792,33 +2809,24 @@ void ExecuteDenseGridGesture(int instanceId, int startX, int startY, const std::
                     int cx1 = x1 + (int)((tX1 - x1) * t);
                     int cy1 = y1 + (int)((tY1 - y1) * t);
 
-                    // Add humanized micro-jitter to drag waypoints
-                    int jx0 = cx0 + (rand() % 5 - 2);
-                    int jy0 = cy0 + (rand() % 5 - 2);
-                    int jx1 = cx1 + (rand() % 5 - 2);
-                    int jy1 = cy1 + (rand() % 5 - 2);
-
-                    std::string mCmd = "m 0 " + std::to_string(jx0) + " " + std::to_string(jy0) + " 50\n" +
-                        "m 1 " + std::to_string(jx1) + " " + std::to_string(jy1) + " 50\nc\n";
+                    std::string mCmd = "m 0 " + std::to_string(cx0) + " " + std::to_string(cy0) + " 50\n" +
+                        "m 1 " + std::to_string(cx1) + " " + std::to_string(cy1) + " 50\nc\n";
                     send(sock, mCmd.c_str(), mCmd.length(), 0);
 
-                    // Micro-variable step delay (18ms - 23ms)
-                    int stepDelay = 18 + (rand() % 6);
-                    std::this_thread::sleep_for(std::chrono::milliseconds(stepDelay));
+                    std::this_thread::sleep_for(std::chrono::milliseconds(20));
                 }
-                };
+            };
 
             interpolate(p1_startX, p1_startY, p2_startX, p2_startY, p1_x1, p1_y1, p2_x1, p2_y1);
             interpolate(p1_x1, p1_y1, p2_x1, p2_y1, p1_x2, p1_y2, p2_x2, p2_y2);
             interpolate(p1_x2, p1_y2, p2_x2, p2_y2, p1_x3, p1_y3, p2_x3, p2_y3);
-
 
             std::string cmdUp0 = "u 0\nc\n";
             send(sock, cmdUp0.c_str(), cmdUp0.length(), 0);
             std::this_thread::sleep_for(std::chrono::milliseconds(20)); // RELEASE FIRST FINGER
 
             std::string cmdUp1 = "u 1\nc\n";
-			send(sock, cmdUp1.c_str(), cmdUp1.length(), 0); // RELEASE SECOND FINGER 
+            send(sock, cmdUp1.c_str(), cmdUp1.length(), 0); // RELEASE SECOND FINGER 
 
             // GIVE SOME TIME TO ANDROID BEFORE CLOSING TCP CONNECTION
             std::this_thread::sleep_for(std::chrono::milliseconds(100));

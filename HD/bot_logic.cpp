@@ -283,19 +283,22 @@ std::string ResolveTemplatePath(const std::string& templatePath) {
         return "";
     };
 
-    if (fs::exists(requested, ec)) return requested.lexically_normal().string();
+    // 1. First priority: Check relative to executable directory (where premium.exe is located)
+    char modulePath[MAX_PATH] = {};
+    DWORD moduleLen = GetModuleFileNameA(nullptr, modulePath, MAX_PATH);
+    if (moduleLen > 0 && moduleLen < MAX_PATH) {
+        fs::path exeDir = fs::path(modulePath).parent_path();
+        if (std::string resolved = findFromBase(exeDir); !resolved.empty()) return resolved;
+    }
 
+    // 2. Second priority: Check relative to current working directory
     ec.clear();
     fs::path currentDir = fs::current_path(ec);
     if (!ec) {
         if (std::string resolved = findFromBase(currentDir); !resolved.empty()) return resolved;
     }
 
-    char modulePath[MAX_PATH] = {};
-    DWORD moduleLen = GetModuleFileNameA(nullptr, modulePath, MAX_PATH);
-    if (moduleLen > 0 && moduleLen < MAX_PATH) {
-        if (std::string resolved = findFromBase(fs::path(modulePath).parent_path()); !resolved.empty()) return resolved;
-    }
+    if (fs::exists(requested, ec)) return requested.lexically_normal().string();
 
     return templatePath;
 }

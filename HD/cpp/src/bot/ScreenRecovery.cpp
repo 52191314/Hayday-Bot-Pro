@@ -357,7 +357,14 @@ bool IsNotRespondingDialogVisible(const cv::Mat& screen, MatchResult* outDialog)
 }
 
 bool IsSiloFullPopupVisible(const cv::Mat& screen, MatchResult* outPopup) {
-    MatchResult popup = FindImage(screen, silo_full_templatePath, 0.75f, false, 1.0f, false);
+    if (screen.empty()) return false;
+    MatchResult popup = FindImage(screen, silo_full_templatePath, 0.70f, false, 1.0f, false);
+    if (!popup.found) {
+        popup = FindImage(screen, "templates\\silo_full_banner.png", 0.70f, false, 1.0f, false);
+    }
+    if (!popup.found) {
+        popup = FindImage(screen, silo_full_cross_templatePath, std::max(0.65f, g_Thresholds.siloFullCrossThreshold), false, 1.0f, false);
+    }
     if (outPopup) *outPopup = popup;
     return popup.found;
 }

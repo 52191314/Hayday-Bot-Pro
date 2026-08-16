@@ -60,7 +60,9 @@ std::string GetAppDataPath() {
 #define IMGUI_IMPL_OPENGL_LOADER_GLAD
 #include <glad/glad.h>
 #define GLFW_DLL
+#define GLFW_EXPOSE_NATIVE_WIN32
 #include <GLFW/glfw3.h>
+#include <GLFW/glfw3native.h>
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
 #include "imgui.h"
@@ -3191,16 +3193,20 @@ static void ClassicTemplateManagerTab() {
                     strftime(timeBuf, sizeof(timeBuf), "%H%M%S", &tstruct);
 
                     std::error_code ec;
-                    if (!fs::exists("templates", ec)) fs::create_directories("templates", ec);
+                    char exePathBuf[MAX_PATH] = {};
+                    GetModuleFileNameA(NULL, exePathBuf, MAX_PATH);
+                    fs::path exeDir = fs::path(exePathBuf).parent_path();
+                    fs::path templatesDir = exeDir / "templates";
+                    if (!fs::exists(templatesDir, ec)) fs::create_directories(templatesDir, ec);
                     std::string filename = "screenshot_inst" + std::to_string(inst + 1) + "_" + std::string(timeBuf) + ".png";
-                    std::string fullPath = "templates\\" + filename;
+                    fs::path fullPath = templatesDir / filename;
 
-                    if (cv::imwrite(fullPath, rawScreen)) {
-                        std::string msg = "Saved: " + fullPath;
+                    if (cv::imwrite(fullPath.string(), rawScreen)) {
+                        std::string msg = "Saved: " + fullPath.string();
                         strncpy(tmplStatus, msg.c_str(), sizeof(tmplStatus) - 1);
                         tmplStatus[sizeof(tmplStatus) - 1] = '\0';
                         tmplColor = ImVec4(0.00f, 0.48f, 0.10f, 1.0f);
-                        AddLog(inst, "Screenshot saved to: " + fullPath, ImVec4(0, 1, 0, 1));
+                        AddLog(inst, "Screenshot saved to: " + fullPath.string(), ImVec4(0, 1, 0, 1));
                     }
                     else {
                         strncpy(tmplStatus, "Error: could not write screenshot.", sizeof(tmplStatus) - 1);
@@ -4890,16 +4896,21 @@ void RenderApp() {
                             localtime_s(&tstruct, &now);
                             strftime(timeBuf, sizeof(timeBuf), "%H%M%S", &tstruct);
 
-                            if (!fs::exists("templates")) fs::create_directories("templates");
+                            std::error_code ec;
+                            char exePathBuf[MAX_PATH] = {};
+                            GetModuleFileNameA(NULL, exePathBuf, MAX_PATH);
+                            fs::path exeDir = fs::path(exePathBuf).parent_path();
+                            fs::path templatesDir = exeDir / "templates";
+                            if (!fs::exists(templatesDir, ec)) fs::create_directories(templatesDir, ec);
                             std::string filename = "screenshot_inst" + std::to_string(inst + 1) + "_" + std::string(timeBuf) + ".png";
-                            std::string fullPath = "templates\\" + filename;
+                            fs::path fullPath = templatesDir / filename;
 
                             try {
-                                if (cv::imwrite(fullPath, rawScreen)) {
-                                    std::string msg = std::string(Tr("Saved: ")) + fullPath;
+                                if (cv::imwrite(fullPath.string(), rawScreen)) {
+                                    std::string msg = std::string(Tr("Saved: ")) + fullPath.string();
                                     strncpy(tmplStatus, msg.c_str(), sizeof(tmplStatus) - 1);
                                     tmplColor = ImVec4(0.0f, 1.0f, 0.0f, 1.0f);
-                                    AddLog(inst, std::string(Tr("Screenshot saved to: ")) + fullPath, ImVec4(0, 1, 0, 1));
+                                    AddLog(inst, std::string(Tr("Screenshot saved to: ")) + fullPath.string(), ImVec4(0, 1, 0, 1));
                                 }
                                 else {
                                     strcpy(tmplStatus, Tr("Error: Write failed (Permissions?)"));
@@ -5526,6 +5537,31 @@ void RenderApp() {
     ImGui::End();
 }
 
+static WNDPROC g_OriginalWndProc = nullptr;
+static LRESULT CALLBACK ResizableWndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam) {
+    if (msg == WM_NCHITTEST) {
+        POINT pt = { (short)LOWORD(lParam), (short)HIWORD(lParam) };
+        RECT rect;
+        GetWindowRect(hwnd, &rect);
+        const int border = 8;
+
+        bool onLeft = (pt.x >= rect.left && pt.x < rect.left + border);
+        bool onRight = (pt.x < rect.right && pt.x >= rect.right - border);
+        bool onTop = (pt.y >= rect.top && pt.y < rect.top + border);
+        bool onBottom = (pt.y < rect.bottom && pt.y >= rect.bottom - border);
+
+        if (onTop && onLeft) return HTTOPLEFT;
+        if (onTop && onRight) return HTTOPRIGHT;
+        if (onBottom && onLeft) return HTBOTTOMLEFT;
+        if (onBottom && onRight) return HTBOTTOMRIGHT;
+        if (onLeft) return HTLEFT;
+        if (onRight) return HTRIGHT;
+        if (onTop) return HTTOP;
+        if (onBottom) return HTBOTTOM;
+    }
+    return CallWindowProc(g_OriginalWndProc, hwnd, msg, wParam, lParam);
+}
+
 int main() {
     SetUnhandledExceptionFilter(NxrthCrashHandler);
     if (!glfwInit()) return 1;
@@ -5535,9 +5571,20 @@ int main() {
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
+    glfwWindowHint(GLFW_RESIZABLE, GLFW_TRUE);
     GLFWwindow* window = glfwCreateWindow(1350, 820, "NXRTH Premium", NULL, NULL);
 
     if (!window) return 1;
+
+    glfwSetWindowSizeLimits(window, 900, 550, GLFW_DONT_CARE, GLFW_DONT_CARE);
+
+    HWND hwnd = glfwGetWin32Window(window);
+    if (hwnd) {
+        LONG style = GetWindowLong(hwnd, GWL_STYLE);
+        SetWindowLong(hwnd, GWL_STYLE, style | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX);
+        SetWindowPos(hwnd, NULL, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER);
+        g_OriginalWndProc = (WNDPROC)SetWindowLongPtr(hwnd, GWLP_WNDPROC, (LONG_PTR)ResizableWndProc);
+    }
 
     glfwMakeContextCurrent(window);
     glfwSwapInterval(1);
